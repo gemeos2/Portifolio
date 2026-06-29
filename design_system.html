@@ -1,0 +1,919 @@
+<html lang="pt-BR" class="scroll-smooth"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AURORA — Design System</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Bricolage+Grotesque:wght@300;400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+
+<style>
+  /* ============================================================
+     AURORA DESIGN SYSTEM — CORE
+     Combinação: futuristic-space-22 (estrutura/posicionamento)
+                + brindstudio (gradiente CTA, glass cards, scroll loop)
+                + sharper-creative (text-slide buttons, search/filter UI)
+     ============================================================ */
+
+  body { font-family: 'Inter', sans-serif; }
+  .font-serif { font-family: 'Playfair Display', serif; }
+  .font-bricolage { font-family: 'Bricolage Grotesque', sans-serif !important; }
+  .font-mono-aurora { font-family: 'Geist Mono', monospace !important; }
+
+  .hide-scrollbar::-webkit-scrollbar { display: none; }
+  .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  /* ---- Grain & Grid (de futuristic-space-22) ---- */
+  .bg-grain {
+    position: fixed; inset: 0; z-index: 9999; pointer-events: none; opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+  .text-glow { text-shadow: 0 0 20px rgba(255,255,255,0.4); }
+  .grid-lines {
+    position: fixed; inset: 0; width: 100%; max-width: 80rem; margin: 0 auto;
+    pointer-events: none; z-index: 5; display: flex; justify-content: space-between;
+    padding: 0 1.5rem; opacity: 0.12;
+  }
+  @media (min-width: 768px) { .grid-lines { padding: 0 3rem; } }
+  .grid-line { width: 1px; height: 100%; background-color: rgba(255,255,255,0.2); }
+
+  /* ---- Hero cinematic entrance ---- */
+  @keyframes cinematicEntrance {
+    0% { transform: scale(1.4); filter: blur(20px) grayscale(100%); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: scale(1); filter: blur(0px) grayscale(0%); opacity: 1; }
+  }
+  .animate-cinematic { animation: cinematicEntrance 3.5s cubic-bezier(0.22,1,0.36,1) forwards; }
+
+  @keyframes slideUpFade { 0% { opacity:0; transform: translateY(40px); } 100% { opacity:1; transform: translateY(0); } }
+  .animate-slide-up { animation: slideUpFade 1s ease-out forwards; }
+
+  @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  .animate-ticker { animation: ticker 24s linear infinite; }
+
+  @keyframes animationIn { 0% { opacity:0; transform: translateY(30px); filter: blur(8px); } 100% { opacity:1; transform: translateY(0); filter: blur(0px); } }
+  .animate-on-scroll { opacity: 0; animation: animationIn 1s cubic-bezier(0.2,0.8,0.2,1) forwards; animation-play-state: paused !important; }
+  .animate-on-scroll.animate { animation-play-state: running !important; }
+  .delay-100 { animation-delay: 100ms; } .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; } .delay-400 { animation-delay: 400ms; }
+  .delay-500 { animation-delay: 500ms; } .delay-600 { animation-delay: 600ms; }
+
+  @keyframes slideInLeft { from { opacity:0; transform: translateX(-60px); } to { opacity:1; transform: translateX(0); } }
+  @keyframes slideInRight { from { opacity:0; transform: translateX(60px); } to { opacity:1; transform: translateX(0); } }
+  .animate-on-scroll[data-anim="slide-left"].animate { animation: slideInLeft 1s cubic-bezier(0.2,0.8,0.2,1) forwards; }
+  .animate-on-scroll[data-anim="slide-right"].animate { animation: slideInRight 1s cubic-bezier(0.2,0.8,0.2,1) forwards; }
+
+  @keyframes spinReverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+  .animate-spin-slow-reverse { animation: spinReverse 12s linear infinite; }
+  .animate-spin-slow { animation: spin 6s linear infinite; }
+
+  /* ---- Shimmer (cards/CTA glass) — de futuristic-space-22 ---- */
+  @keyframes shimmerMove { 0% { transform: translateX(-150%) skewX(-20deg); } 100% { transform: translateX(200%) skewX(-20deg); } }
+  .animate-shimmer-effect { animation: shimmerMove 3s ease-in-out infinite; animation-delay: 2s; }
+
+  /* ---- fadeSlideIn — de sharper-creative ---- */
+  @keyframes fadeSlideIn { 0% { opacity:0; transform: translateY(30px); filter: blur(8px); } 100% { opacity:1; transform: translateY(0); filter: blur(0px); } }
+
+  /* ---- fadeInUp/Left/Right/scaleIn — de brindstudio ---- */
+  @keyframes fadeInUp { from { opacity:0; transform: translateY(30px); } to { opacity:1; transform: translateY(0); } }
+  @keyframes fadeInLeft { from { opacity:0; transform: translateX(-30px); } to { opacity:1; transform: translateX(0); } }
+  @keyframes fadeInRight { from { opacity:0; transform: translateX(30px); } to { opacity:1; transform: translateX(0); } }
+  @keyframes scaleIn { from { opacity:0; transform: scale(0.92); } to { opacity:1; transform: scale(1); } }
+  .animate-fadeInUp { animation: fadeInUp .7s ease-out forwards; }
+  .animate-fadeInLeft { animation: fadeInLeft .7s ease-out forwards; }
+  .animate-fadeInRight { animation: fadeInRight .7s ease-out forwards; }
+  .animate-scaleIn { animation: scaleIn .7s ease-out forwards; }
+
+  /* ---- Falling light-lines background — de brindstudio ---- */
+  @keyframes drop { 0% { top: -50%; } 100% { top: 110%; } }
+  .line-anim::after {
+    content: ''; display: block; position: absolute; height: 18vh; width: 100%; top: -50%; left: 0;
+    background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, #fff 75%, #fff 100%);
+    animation: drop 7s 0s infinite; animation-fill-mode: forwards;
+    animation-timing-function: cubic-bezier(0.4,0.26,0,0.97);
+  }
+  .line-1::after { animation-delay: 1s; }
+  .line-2::after { animation-delay: 3.2s; }
+  .line-3::after { animation-delay: 2.1s; }
+
+  /* ---- Card shimmer sweep (used on hover) ---- */
+  @keyframes barEqualizer { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.3); } }
+  .bar-anim { transform-origin: bottom; animation-name: barEqualizer; animation-timing-function: cubic-bezier(0.4,0,0.2,1); animation-iteration-count: infinite; }
+
+  /* ---- Testimonial vertical auto-scroll — de brindstudio ---- */
+  @keyframes scrollTestimonials { 0% { transform: translateY(0); } 100% { transform: translateY(-50%); } }
+  .testimonial-scroll { animation: scrollTestimonials 26s linear infinite; will-change: transform; }
+  .testimonial-scroll:hover { animation-play-state: paused; }
+
+  /* ---- Liquid-glass surface tokens ---- */
+  .glass-panel {
+    background: rgba(10,10,12,0.6);
+    border: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(20px) saturate(1.25);
+    -webkit-backdrop-filter: blur(20px) saturate(1.25);
+  }
+
+  /* ---- Gradient CTA button (de brindstudio) ---- */
+  .btn-gradient {
+    background-image: linear-gradient(144deg, #af40ff, #5b42f3 50%, #00ddeb);
+    box-shadow: 0 15px 30px -5px rgba(151,65,252,0.25);
+    transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease;
+  }
+  .btn-gradient:active { transform: scale(0.96); }
+  .btn-gradient .btn-gradient-inner { background-color: rgb(5,6,45); transition: background-color .25s ease; }
+  .btn-gradient:hover .btn-gradient-inner { background-color: transparent; }
+
+  /* ---- Text-slide-blur button (de sharper-creative) ---- */
+  .btn-slide span.label-default { transition: all .5s ease-out; }
+  .btn-slide span.label-hover { opacity: 0; transform: translateY(-32px); filter: blur(6px); transition: all .35s ease-in-out; }
+  .btn-slide:hover span.label-default { transform: translateY(32px); opacity: 0; filter: blur(6px); }
+  .btn-slide:hover span.label-hover { transform: translateY(0); opacity: 1; filter: blur(0); }
+  .btn-slide { transition: transform 1s cubic-bezier(.15,.83,.66,1); }
+  .btn-slide:hover { transform: translateY(-3px); }
+
+  ::selection { background: rgba(255,255,255,0.2); color: #fff; }
+</style>
+
+<script>
+  (function () {
+    const style = document.createElement("style");
+    style.textContent = `.animate-on-scroll{animation-play-state:paused!important}.animate-on-scroll.animate{animation-play-state:running!important}`;
+    document.head.appendChild(style);
+    if (!window.__inViewIO) {
+      window.__inViewIO = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("animate");
+            window.__inViewIO.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -5% 0px" });
+    }
+    window.initInViewAnimations = function (selector = ".animate-on-scroll") {
+      document.querySelectorAll(selector).forEach((el) => window.__inViewIO.observe(el));
+    };
+    document.addEventListener("DOMContentLoaded", () => initInViewAnimations());
+  })();
+</script>
+</head>
+<body class="bg-neutral-950 text-neutral-50 w-full overflow-x-hidden selection:bg-white/20 selection:text-white relative">
+<div class="bg-grain"></div>
+
+<!-- ============================================================
+     NAV — pill flutuante (estrutura de futuristic-space-22)
+     ============================================================ -->
+<div class="fixed flex animate-slide-up [animation-delay:0.4s] z-50 opacity-0 pr-4 pl-4 top-6 right-0 left-0 justify-center">
+  <nav class="flex transition-all duration-300 bg-neutral-900/60 w-full max-w-4xl border-white/10 border rounded-full pt-2 pr-3 pb-2 pl-2 shadow-2xl backdrop-blur-xl items-center justify-between">
+    <div class="flex items-center gap-3 pl-3">
+      <div class="w-8 h-8 rounded-full bg-gradient-to-br from-fuchsia-500 via-indigo-500 to-cyan-400 flex items-center justify-center text-white">
+        <iconify-icon icon="solar:atom-bold-duotone" width="18"></iconify-icon>
+      </div>
+      <span class="font-bricolage text-lg tracking-tight font-medium">AURORA</span>
+    </div>
+    <div class="hidden md:flex items-center gap-7 text-sm font-medium text-white/60">
+      <a href="#hero" class="text-white hover:text-white transition-colors">Hero</a>
+      <a href="#tipografia" class="hover:text-white transition-colors">Tipografia</a>
+      <a href="#cores" class="hover:text-white transition-colors">Cores</a>
+      <a href="#componentes" class="hover:text-white transition-colors">Componentes</a>
+      <a href="#icones" class="hover:text-white transition-colors">Ícones</a>
+      <a href="#animacoes" class="hover:text-white transition-colors">Animações</a>
+    </div>
+    <a href="#componentes" class="hidden sm:inline-flex btn-gradient items-center rounded-full p-[3px] text-sm">
+      <span class="btn-gradient-inner rounded-full px-5 py-2.5 flex items-center gap-2">
+        Explorar
+        <iconify-icon icon="solar:arrow-right-linear" width="16"></iconify-icon>
+      </span>
+    </a>
+  </nav>
+</div>
+
+<!-- ============================================================
+     1. HERO — primeira dobra (demonstração de capacidades)
+     ============================================================ -->
+<header id="hero" class="relative w-full overflow-hidden flex flex-col justify-end pb-12 md:pb-20 min-h-screen md:h-screen">
+  <!-- Background image cinematic + gradient mesh + grid -->
+  <div class="absolute inset-0 z-0 bg-black">
+    <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/25904405-aa15-491b-9a03-de5fc75f18b3_3840w.webp" class="w-full h-full object-cover animate-cinematic opacity-0" alt="Textura abstrata futurista">
+    <div class="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/30 to-transparent opacity-90"></div>
+    <div class="absolute inset-0 bg-gradient-to-br from-fuchsia-600/20 via-indigo-600/10 to-cyan-500/10 mix-blend-screen"></div>
+    <div class="bg-black/10 mix-blend-overlay absolute inset-0"></div>
+    <!-- Glow orbs -->
+    <div class="absolute top-0 left-1/4 w-[40vw] h-[40vw] bg-fuchsia-600/25 rounded-full blur-[120px] mix-blend-screen animate-pulse"></div>
+    <div class="absolute bottom-0 right-0 w-[35vw] h-[35vw] bg-cyan-500/20 rounded-full blur-[120px] mix-blend-screen"></div>
+  </div>
+
+  <!-- Falling light lines (brindstudio) -->
+  <div class="lines fixed top-0 left-0 right-0 h-full m-auto pointer-events-none z-[6]" style="width:90vw;">
+    <div class="line line-anim line-1 absolute w-px h-full top-0 left-1/2" style="margin-left:-22.5vw; background:rgba(255,255,255,0.12);"></div>
+    <div class="line line-anim line-2 absolute w-px h-full top-0 left-1/2" style="background:rgba(255,255,255,0.1);"></div>
+    <div class="line line-anim line-3 absolute w-px h-full top-0 left-1/2" style="margin-left:22.5vw; background:rgba(255,255,255,0.12);"></div>
+  </div>
+
+  <!-- Grid lines overlay -->
+  <div class="grid-lines">
+    <div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div>
+    <div class="grid-line"></div><div class="grid-line"></div>
+  </div>
+
+  <!-- Floating live badge -->
+  <div class="absolute top-32 right-6 md:right-12 z-20 flex flex-col items-end gap-2 animate-slide-up [animation-delay:2.2s] opacity-0">
+    <div class="px-4 py-2 rounded-lg bg-black/40 backdrop-blur-md border border-white/10 flex items-center gap-3">
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+      <span class="text-xs font-mono-aurora tracking-wider uppercase text-white/90">Sistema v1.0 — ao vivo</span>
+    </div>
+  </div>
+
+  <div class="relative z-10 w-full max-w-[90rem] mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-12 gap-6 items-end">
+    <!-- Headline -->
+    <div class="md:col-span-7 relative">
+      <div class="flex items-center gap-3 mb-6 animate-slide-up [animation-delay:1s] opacity-0">
+        <span class="h-[1px] w-8 bg-white/60"></span>
+        <span class="text-xs font-mono-aurora uppercase tracking-widest text-white/80">Design System · Ed. 2026</span>
+      </div>
+
+      <h1 class="font-bricolage text-white leading-[0.85] tracking-tight font-semibold">
+        <span class="block text-[14vw] md:text-[8rem] lg:text-[9.5rem] animate-slide-up [animation-delay:1.2s] opacity-0 drop-shadow-2xl">AURORA</span>
+        <div class="flex items-baseline gap-4 md:gap-6 -mt-2 md:-mt-6 animate-slide-up [animation-delay:1.4s] opacity-0">
+          <span class="text-[7vw] md:text-[3.2rem] lg:text-[3.8rem] font-serif italic font-light text-white/50 opacity-70">design</span>
+          <span class="text-[7vw] md:text-[3.2rem] lg:text-[3.8rem] text-white drop-shadow-2xl">system</span>
+        </div>
+      </h1>
+    </div>
+
+    <!-- Glass spec card -->
+    <div class="md:col-span-4 md:col-start-9 flex flex-col justify-end pb-4 md:pb-6">
+      <div class="overflow-hidden animate-slide-up [animation-delay:1.6s] md:p-8 glass-panel opacity-0 rounded-2xl ring-white/5 ring-1 pt-6 pr-6 pb-6 pl-6 relative shadow-2xl">
+        <div class="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/5 to-transparent z-0 pointer-events-none animate-shimmer-effect"></div>
+        <div class="relative z-10">
+          <p class="text-lg md:text-xl text-white font-light leading-relaxed mb-8 antialiased drop-shadow-md">
+            Tipografia, cor, componentes e movimento — fundidos em uma única
+            linguagem visual de alto impacto.
+          </p>
+          <div class="flex flex-col gap-6">
+            <div class="grid grid-cols-2 gap-4 border-t border-white/20 pt-6">
+              <div>
+                <span class="block text-[10px] uppercase tracking-widest text-white/50 mb-1">Componentes</span>
+                <span class="text-2xl font-bricolage text-white">42</span>
+              </div>
+              <div>
+                <span class="block text-[10px] uppercase tracking-widest text-white/50 mb-1">Tokens</span>
+                <span class="text-2xl font-bricolage text-white">128</span>
+              </div>
+            </div>
+            <a href="#tipografia" class="group flex items-center justify-between w-full p-1 border-b border-white/30 hover:border-white transition-colors pb-2">
+              <span class="text-sm font-medium tracking-wide text-white">Ver especificações</span>
+              <iconify-icon icon="solar:arrow-right-linear" class="text-white group-hover:translate-x-1 transition-transform" width="18"></iconify-icon>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA row -->
+  <div class="relative z-10 w-full max-w-[90rem] mx-auto px-6 md:px-12 mt-10 flex flex-wrap items-center gap-4 animate-slide-up [animation-delay:1.8s] opacity-0">
+    <a href="#componentes" class="btn-gradient inline-flex items-center rounded-xl p-[3px]">
+      <span class="btn-gradient-inner rounded-[9px] px-7 py-3.5 flex items-center gap-2 text-sm font-medium text-white">
+        Começar a explorar
+        <iconify-icon icon="solar:arrow-right-linear" width="18"></iconify-icon>
+      </span>
+    </a>
+    <button class="btn-slide group relative min-w-[140px] overflow-hidden font-medium text-white/80 bg-white/5 border border-white/10 rounded-xl px-6 py-3.5 backdrop-blur shadow-[0_2.8px_2.2px_rgba(0,0,0,.3),0_6.7px_5.3px_rgba(0,0,0,.35),0_12.5px_10px_rgba(0,0,0,.4)]">
+      <span class="label-default relative z-10 block text-sm">Assistir demo</span>
+      <span class="label-hover absolute inset-0 z-10 flex items-center justify-center text-sm">▶ Reproduzir</span>
+      <span aria-hidden="true" class="absolute bottom-0 left-1/2 h-[1px] w-[70%] -translate-x-1/2 bg-gradient-to-r from-transparent via-white/40 to-transparent blur-[2px] group-hover:opacity-80 transition-opacity duration-700"></span>
+    </button>
+    <div class="ml-auto hidden lg:flex items-center gap-3 text-[10px] uppercase tracking-widest text-white/40 font-mono-aurora">
+      <span>Status</span>
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+      <span>Operacional</span>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-slide-up [animation-delay:2.4s] opacity-0">
+    <span class="text-[10px] uppercase tracking-widest text-white/40">Scroll</span>
+    <div class="w-[1px] h-12 bg-gradient-to-b from-white to-transparent"></div>
+  </div>
+</header>
+
+<!-- Section divider w/ pulse node -->
+<div class="w-full bg-neutral-950 py-10 flex items-center justify-center relative z-20 overflow-hidden">
+  <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-px bg-gradient-to-r from-transparent via-fuchsia-500/40 to-transparent w-3/4 mx-auto"></div>
+  <div class="relative bg-neutral-950 p-3 border border-white/10 rounded-full flex items-center justify-center shadow-2xl">
+    <div class="w-2.5 h-2.5 bg-fuchsia-500 rounded-full shadow-[0_0_15px_rgba(217,70,239,0.6)] animate-pulse"></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     2. TIPOGRAFIA
+     ============================================================ -->
+<section id="tipografia" class="relative py-24 md:py-32 bg-neutral-950 text-white overflow-hidden">
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[80vw] h-[600px] bg-indigo-900/20 rounded-full blur-[120px] pointer-events-none opacity-40 mix-blend-screen"></div>
+
+  <div class="md:px-12 z-10 w-full max-w-7xl mx-auto px-6 relative">
+    <div class="max-w-3xl mb-16 animate-on-scroll">
+      <div class="flex items-center gap-3 mb-4 text-fuchsia-400">
+        <iconify-icon icon="solar:text-bold-duotone" width="18"></iconify-icon>
+        <span class="text-xs font-mono-aurora uppercase tracking-[0.2em] text-fuchsia-400/80">Seção 01</span>
+      </div>
+      <h2 class="text-5xl md:text-7xl font-bricolage font-medium tracking-tighter leading-[0.9]">
+        Tipo<span class="text-white/20 font-light">grafia.</span>
+      </h2>
+      <p class="text-white/50 mt-6 text-lg font-light leading-relaxed max-w-xl">
+        Três famílias trabalhando em conjunto: Bricolage Grotesque para impacto, Playfair Display para alma editorial, Inter para legibilidade, e Geist Mono para dados técnicos.
+      </p>
+    </div>
+
+    <!-- Font family cards -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-20">
+      <div class="animate-on-scroll delay-100 bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-colors">
+        <iconify-icon icon="solar:font-bold-duotone" width="24" class="text-white/50 mb-3"></iconify-icon>
+        <p class="font-bricolage text-2xl mb-1">Aa</p>
+        <p class="text-sm text-white">Bricolage Grotesque</p>
+        <p class="text-xs text-white/40 font-mono-aurora mt-1">300–800 · display</p>
+      </div>
+      <div class="animate-on-scroll delay-200 bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-colors">
+        <iconify-icon icon="solar:font-bold-duotone" width="24" class="text-white/50 mb-3"></iconify-icon>
+        <p class="font-serif italic text-2xl mb-1">Aa</p>
+        <p class="text-sm text-white">Playfair Display</p>
+        <p class="text-xs text-white/40 font-mono-aurora mt-1">400–600 · serif/editorial</p>
+      </div>
+      <div class="animate-on-scroll delay-300 bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-colors">
+        <iconify-icon icon="solar:font-bold-duotone" width="24" class="text-white/50 mb-3"></iconify-icon>
+        <p class="text-2xl mb-1">Aa</p>
+        <p class="text-sm text-white">Inter</p>
+        <p class="text-xs text-white/40 font-mono-aurora mt-1">300–700 · corpo/UI</p>
+      </div>
+      <div class="animate-on-scroll delay-400 bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-colors">
+        <iconify-icon icon="solar:font-bold-duotone" width="24" class="text-white/50 mb-3"></iconify-icon>
+        <p class="font-mono-aurora text-2xl mb-1">Aa</p>
+        <p class="text-sm text-white">Geist Mono</p>
+        <p class="text-xs text-white/40 font-mono-aurora mt-1">400–600 · dados/labels</p>
+      </div>
+    </div>
+
+    <!-- Type scale -->
+    <div class="flex flex-col gap-px bg-white/5 rounded-2xl overflow-hidden border border-white/10">
+      <div class="grid grid-cols-12 gap-4 px-6 py-4 bg-white/[0.03] text-[10px] uppercase tracking-widest text-white/40 font-mono-aurora">
+        <div class="col-span-2">Token</div>
+        <div class="col-span-5">Amostra</div>
+        <div class="col-span-2">Tamanho / altura</div>
+        <div class="col-span-2">Peso / tracking</div>
+        <div class="col-span-1">Família</div>
+      </div>
+
+      <div class="animate-on-scroll grid grid-cols-12 gap-4 items-center px-6 py-6 bg-neutral-950 hover:bg-white/5 transition-colors">
+        <div class="col-span-2 text-xs font-mono-aurora text-emerald-400">h1</div>
+        <div class="col-span-5 font-bricolage text-5xl tracking-tight">Aurora</div>
+        <div class="col-span-2 text-xs text-white/50 font-mono-aurora">72px / 0.95</div>
+        <div class="col-span-2 text-xs text-white/50 font-mono-aurora">600 / -0.02em</div>
+        <div class="col-span-1 text-xs text-white/40">Bricolage</div>
+      </div>
+      <div class="animate-on-scroll grid grid-cols-12 gap-4 items-center px-6 py-6 bg-neutral-950 hover:bg-white/5 transition-colors">
+        <div class="col-span-2 text-xs font-mono-aurora text-emerald-400">h2</div>
+        <div class="col-span-5 font-bricolage text-4xl tracking-tight">Sistema visual</div>
+        <div class="col-span-2 text-xs text-white/50 font-mono-aurora">48px / 1.0</div>
+        <div class="col-span-2 text-xs text-white/50 font-mono-aurora">500 / -0.01em</div>
+        <div class="col-span-1 text-xs text-white/40">Bricolage</div>
+      </div>
+      <div class="animate-on-scroll grid grid-cols-12 gap-4 items-center px-6 py-6 bg-neutral-950 hover:bg-white/5 transition-colors">
+        <div class="col-span-2 text-xs font-mono-aurora text-emerald-400">h3</div>
+        <div class="col-span-5 font-bricolage text-3xl tracking-tight">Componentes vivos</div>
+        <div class="col-span-2 text-xs text-white/50 font-mono-aurora">32px / 1.1</div>
+        <div class="col-span-2 text-xs text-white/50 font-mono-aurora">500 / -0.01em</div>
+        <div class="col-span-1 text-xs text-white/40">Bricolage</div>
+      </div>
+      <div class="animate-on-scroll grid grid-cols-12 gap-4 items-center px-6 py-6 bg-neutral-950 hover:bg-white/5 transition-colors">
+        <div class="col-span-2 text-xs font-mono-aurora text-emerald-400">h4</div>
+        <div class="col-span-5 font-bricolage text-2xl tracking-tight">Detalhes que importam</div>
+        <div class="col-span-2 text-xs text-white/50 font-mono-aurora">24px / 1.2</div>
+        <div class="col-span-2 text-xs text-white/50 font-mono-aurora">500 / normal</div>
+        <div class="col-span-1 text-xs text-white/40">Bricolage</div>
+      </div>
+      <div class="animate-on-scroll grid grid-cols-12 gap-4 items-center px-6 py-6 bg-neutral-950 hover:bg-white/5 transition-colors">
+        <div class="col-span-2 text-xs font-mono-aurora text-emerald-400">h5</div>
+        <div class="col-span-5 font-bricolage text-xl tracking-tight">Hierarquia clara</div>
+        <div class="col-span-2 text-xs text-white/50 font-mono-aurora">20px / 1.3</div>
+        <div class="col-span-2 text-xs text-white/50 font-mono-aurora">500 / normal</div>
+        <div class="col-span-1 text-xs text-white/40">Bricolage</div>
+      </div>
+      <div class="animate-on-scroll grid grid-cols-12 gap-4 items-center px-6 py-6 bg-neutral-950 hover:bg-white/5 transition-colors">
+        <div class="col-span-2 text-xs font-mono-aurora text-emerald-400">h6</div>
+        <div class="col-span-5 font-bricolage text-base uppercase tracking-widest">Rótulo de seção</div>
+        <div class="col-span-2 text-xs text-white/50 font-mono-aurora">16px / 1.4</div>
+        <div class="col-span-2 text-xs text-white/50 font-mono-aurora">600 / 0.05em</div>
+        <div class="col-span-1 text-xs text-white/40">Bricolage</div>
+      </div>
+      <div class="animate-on-scroll grid grid-cols-12 gap-4 items-center px-6 py-6 bg-neutral-950 hover:bg-white/5 transition-colors">
+        <div class="col-span-2 text-xs font-mono-aurora text-cyan-400">body-lg</div>
+        <div class="col-span-5 text-lg font-light leading-relaxed text-white/80">Texto introdutório de seções e cards em destaque.</div>
+        <div class="col-span-2 text-xs text-white/50 font-mono-aurora">18px / 1.6</div>
+        <div class="col-span-2 text-xs text-white/50 font-mono-aurora">300 / normal</div>
+        <div class="col-span-1 text-xs text-white/40">Inter</div>
+      </div>
+      <div class="animate-on-scroll grid grid-cols-12 gap-4 items-center px-6 py-6 bg-neutral-950 hover:bg-white/5 transition-colors">
+        <div class="col-span-2 text-xs font-mono-aurora text-cyan-400">body</div>
+        <div class="col-span-5 text-base font-normal leading-relaxed text-white/70">Texto padrão para parágrafos e descrições gerais.</div>
+        <div class="col-span-2 text-xs text-white/50 font-mono-aurora">16px / 1.6</div>
+        <div class="col-span-2 text-xs text-white/50 font-mono-aurora">400 / normal</div>
+        <div class="col-span-1 text-xs text-white/40">Inter</div>
+      </div>
+      <div class="animate-on-scroll grid grid-cols-12 gap-4 items-center px-6 py-6 bg-neutral-950 hover:bg-white/5 transition-colors">
+        <div class="col-span-2 text-xs font-mono-aurora text-cyan-400">body-sm</div>
+        <div class="col-span-5 text-sm text-white/60">Texto de apoio, legendas e metadados.</div>
+        <div class="col-span-2 text-xs text-white/50 font-mono-aurora">14px / 1.5</div>
+        <div class="col-span-2 text-xs text-white/50 font-mono-aurora">400 / normal</div>
+        <div class="col-span-1 text-xs text-white/40">Inter</div>
+      </div>
+      <div class="animate-on-scroll grid grid-cols-12 gap-4 items-center px-6 py-6 bg-neutral-950 hover:bg-white/5 transition-colors">
+        <div class="col-span-2 text-xs font-mono-aurora text-amber-400">caption</div>
+        <div class="col-span-5 text-[11px] uppercase tracking-widest text-white/40">Legenda / rótulo de campo</div>
+        <div class="col-span-2 text-xs text-white/50 font-mono-aurora">11px / 1.4</div>
+        <div class="col-span-2 text-xs text-white/50 font-mono-aurora">500 / 0.08em</div>
+        <div class="col-span-1 text-xs text-white/40">Geist Mono</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section divider -->
+<div class="w-full bg-neutral-950 py-10 flex items-center justify-center relative z-20 overflow-hidden">
+  <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-px bg-white/5"></div>
+  <div class="relative bg-neutral-950 px-6 py-2 border border-white/5 rounded-full flex items-center gap-4">
+    <div class="flex gap-1"><div class="w-0.5 h-3 bg-white/20"></div><div class="w-0.5 h-3 bg-white/20"></div></div>
+    <span class="text-[10px] font-mono-aurora uppercase tracking-[0.2em] text-white/30">Sync</span>
+    <div class="flex gap-1"><div class="w-0.5 h-3 bg-white/20"></div><div class="w-0.5 h-3 bg-cyan-500"></div></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     3. SISTEMA DE CORES
+     ============================================================ -->
+<section id="cores" class="py-24 md:py-32 bg-neutral-900 text-white relative overflow-hidden border-t border-white/5">
+  <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 32px 32px;"></div>
+  <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+    <div class="max-w-3xl mb-16 animate-on-scroll">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="w-8 h-[1px] bg-cyan-400"></span>
+        <span class="text-cyan-400 text-xs font-mono-aurora uppercase tracking-widest">Seção 02</span>
+      </div>
+      <h2 class="text-5xl md:text-7xl font-bricolage font-medium mb-6 tracking-tighter leading-[0.9]">
+        Paleta <span class="text-white/30">cromática.</span>
+      </h2>
+      <p class="text-white/50 text-lg font-light leading-relaxed max-w-xl">
+        Base neutra quase-preta com acentos vivos em gradiente — fúcsia, índigo e ciano — reservados para ação e estado.
+      </p>
+    </div>
+
+    <!-- Primary / accent swatches -->
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-12">
+      <div class="animate-on-scroll delay-100 group">
+        <div class="h-28 rounded-2xl bg-[#0a0a0c] border border-white/10 flex items-end p-3 group-hover:scale-[1.03] transition-transform">
+          <span class="text-[10px] font-mono-aurora text-white/50">#0A0A0C</span>
+        </div>
+        <p class="text-xs text-white/60 mt-2">Neutral 950 · bg base</p>
+      </div>
+      <div class="animate-on-scroll delay-150 group">
+        <div class="h-28 rounded-2xl bg-neutral-900 border border-white/10 flex items-end p-3 group-hover:scale-[1.03] transition-transform">
+          <span class="text-[10px] font-mono-aurora text-white/50">#171717</span>
+        </div>
+        <p class="text-xs text-white/60 mt-2">Neutral 900 · surface</p>
+      </div>
+      <div class="animate-on-scroll delay-200 group">
+        <div class="h-28 rounded-2xl bg-white border border-white/10 flex items-end p-3 group-hover:scale-[1.03] transition-transform">
+          <span class="text-[10px] font-mono-aurora text-black/60">#FFFFFF</span>
+        </div>
+        <p class="text-xs text-white/60 mt-2">White · texto primário</p>
+      </div>
+      <div class="animate-on-scroll delay-250 group">
+        <div class="h-28 rounded-2xl bg-fuchsia-500 flex items-end p-3 group-hover:scale-[1.03] transition-transform shadow-[0_0_30px_rgba(217,70,239,0.4)]">
+          <span class="text-[10px] font-mono-aurora text-black/60">#D946EF</span>
+        </div>
+        <p class="text-xs text-white/60 mt-2">Fuchsia 500 · acento A</p>
+      </div>
+      <div class="animate-on-scroll delay-300 group">
+        <div class="h-28 rounded-2xl bg-indigo-500 flex items-end p-3 group-hover:scale-[1.03] transition-transform shadow-[0_0_30px_rgba(99,102,241,0.4)]">
+          <span class="text-[10px] font-mono-aurora text-black/60">#6366F1</span>
+        </div>
+        <p class="text-xs text-white/60 mt-2">Indigo 500 · acento B</p>
+      </div>
+      <div class="animate-on-scroll delay-350 group">
+        <div class="h-28 rounded-2xl bg-cyan-400 flex items-end p-3 group-hover:scale-[1.03] transition-transform shadow-[0_0_30px_rgba(34,211,238,0.4)]">
+          <span class="text-[10px] font-mono-aurora text-black/60">#22D3EE</span>
+        </div>
+        <p class="text-xs text-white/60 mt-2">Cyan 400 · acento C</p>
+      </div>
+    </div>
+
+    <!-- Gradient swatch -->
+    <div class="animate-on-scroll mb-12 rounded-2xl overflow-hidden border border-white/10">
+      <div class="h-24 w-full" style="background-image: linear-gradient(144deg, #af40ff, #5b42f3 50%, #00ddeb);"></div>
+      <div class="bg-white/5 px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+        <span class="text-sm font-medium">Gradiente CTA — <code class="font-mono-aurora text-white/50">linear-gradient(144deg,#af40ff,#5b42f3 50%,#00ddeb)</code></span>
+        <span class="text-xs text-white/40 font-mono-aurora uppercase tracking-wider">uso: botões primários, glow, bordas ativas</span>
+      </div>
+    </div>
+
+    <!-- Semantic / feedback colors -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16">
+      <div class="animate-on-scroll delay-100 bg-white/5 border border-white/10 rounded-xl p-5 flex items-center gap-3">
+        <span class="w-3 h-3 rounded-full bg-emerald-500 shadow-[0_0_10px_rgb(16,185,129)]"></span>
+        <div><p class="text-sm font-medium">Success</p><p class="text-xs text-white/40 font-mono-aurora">emerald-500</p></div>
+      </div>
+      <div class="animate-on-scroll delay-150 bg-white/5 border border-white/10 rounded-xl p-5 flex items-center gap-3">
+        <span class="w-3 h-3 rounded-full bg-amber-500 shadow-[0_0_10px_rgb(245,158,11)]"></span>
+        <div><p class="text-sm font-medium">Warning</p><p class="text-xs text-white/40 font-mono-aurora">amber-500</p></div>
+      </div>
+      <div class="animate-on-scroll delay-200 bg-white/5 border border-white/10 rounded-xl p-5 flex items-center gap-3">
+        <span class="w-3 h-3 rounded-full bg-rose-500 shadow-[0_0_10px_rgb(244,63,94)]"></span>
+        <div><p class="text-sm font-medium">Error</p><p class="text-xs text-white/40 font-mono-aurora">rose-500</p></div>
+      </div>
+      <div class="animate-on-scroll delay-250 bg-white/5 border border-white/10 rounded-xl p-5 flex items-center gap-3">
+        <span class="w-3 h-3 rounded-full bg-sky-500 shadow-[0_0_10px_rgb(14,165,233)]"></span>
+        <div><p class="text-sm font-medium">Info</p><p class="text-xs text-white/40 font-mono-aurora">sky-500</p></div>
+      </div>
+    </div>
+
+    <!-- Opacity & usage rules table -->
+    <div class="flex flex-col gap-px bg-white/5 rounded-2xl overflow-hidden border border-white/10">
+      <div class="grid grid-cols-12 gap-4 px-6 py-4 bg-white/[0.03] text-[10px] uppercase tracking-widest text-white/40 font-mono-aurora">
+        <div class="col-span-2">Token</div>
+        <div class="col-span-3">Papel</div>
+        <div class="col-span-4">Contexto de uso</div>
+        <div class="col-span-3">Contraste</div>
+      </div>
+      <div class="grid grid-cols-12 gap-4 items-center px-6 py-5 bg-neutral-950">
+        <div class="col-span-2 text-xs font-mono-aurora">white/90</div>
+        <div class="col-span-3 text-sm">Texto primário</div>
+        <div class="col-span-4 text-xs text-white/50">Headlines, corpo em fundo escuro</div>
+        <div class="col-span-3 text-xs text-emerald-400">AAA</div>
+      </div>
+      <div class="grid grid-cols-12 gap-4 items-center px-6 py-5 bg-neutral-950">
+        <div class="col-span-2 text-xs font-mono-aurora">white/60</div>
+        <div class="col-span-3 text-sm">Texto secundário</div>
+        <div class="col-span-4 text-xs text-white/50">Descrições, metadados</div>
+        <div class="col-span-3 text-xs text-emerald-400">AA</div>
+      </div>
+      <div class="grid grid-cols-12 gap-4 items-center px-6 py-5 bg-neutral-950">
+        <div class="col-span-2 text-xs font-mono-aurora">white/10</div>
+        <div class="col-span-3 text-sm">Borda / divisor</div>
+        <div class="col-span-4 text-xs text-white/50">Cards, inputs, separadores</div>
+        <div class="col-span-3 text-xs text-white/40">decorativo</div>
+      </div>
+      <div class="grid grid-cols-12 gap-4 items-center px-6 py-5 bg-neutral-950">
+        <div class="col-span-2 text-xs font-mono-aurora">white/5</div>
+        <div class="col-span-3 text-sm">Background sutil</div>
+        <div class="col-span-4 text-xs text-white/50">Hover state, superfícies elevadas</div>
+        <div class="col-span-3 text-xs text-white/40">decorativo</div>
+      </div>
+      <div class="grid grid-cols-12 gap-4 items-center px-6 py-5 bg-neutral-950">
+        <div class="col-span-2 text-xs font-mono-aurora">fuchsia-500</div>
+        <div class="col-span-3 text-sm">Acento / CTA</div>
+        <div class="col-span-4 text-xs text-white/50">Botões primários, focus ring, glow</div>
+        <div class="col-span-3 text-xs text-amber-400">AA (sobre preto)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section divider -->
+<div class="w-full bg-neutral-950 py-10 flex items-center justify-center relative z-20 overflow-hidden">
+  <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-px bg-gradient-to-r from-transparent via-fuchsia-500/40 to-transparent w-3/4 mx-auto"></div>
+  <div class="relative bg-neutral-950 p-3 border border-white/10 rounded-full flex items-center justify-center shadow-2xl">
+    <div class="w-2.5 h-2.5 bg-fuchsia-500 rounded-full shadow-[0_0_15px_rgba(217,70,239,0.6)] animate-pulse"></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     4. COMPONENTES — Buttons, Inputs, Cards, Navbars, Badges, Tooltips, Modal
+     ============================================================ -->
+<section id="componentes" class="py-24 md:py-32 bg-black relative overflow-hidden border-t border-white/5">
+  <div class="z-10 max-w-7xl mx-auto px-6 md:px-12 relative">
+    <div class="flex flex-col md:flex-row justify-between items-end mb-16 animate-on-scroll gap-8">
+      <div class="max-w-2xl">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-12 h-[1px] bg-white/20"></div>
+          <span class="text-xs font-mono-aurora uppercase tracking-widest text-white/50">Seção 03</span>
+        </div>
+        <h2 class="text-5xl md:text-7xl font-bricolage text-white mb-6 tracking-tighter leading-none">Componentes</h2>
+        <p class="text-lg text-white/50 font-light leading-relaxed max-w-lg">Cada peça com estado de repouso, hover e ativo — prontos para produção.</p>
+      </div>
+    </div>
+
+    <!-- ----- BUTTONS ----- -->
+    <h3 class="text-xs uppercase tracking-[0.2em] text-white/40 font-mono-aurora mb-6 animate-on-scroll">Buttons</h3>
+    <div class="flex flex-wrap items-center gap-4 mb-20 animate-on-scroll delay-100">
+      <a href="#" class="btn-gradient inline-flex items-center rounded-xl p-[3px]">
+        <span class="btn-gradient-inner rounded-[9px] px-6 py-3 flex items-center gap-2 text-sm font-medium text-white">Primário <iconify-icon icon="solar:arrow-right-linear" width="16"></iconify-icon></span>
+      </a>
+      <button class="px-6 py-3 bg-white text-black rounded-xl font-medium hover:bg-neutral-200 transition-colors flex items-center gap-2">Secundário</button>
+      <button class="px-6 py-3 bg-white/5 border border-white/10 text-white rounded-xl font-medium hover:bg-white/10 hover:border-white/20 transition-colors">Ghost</button>
+      <button class="btn-slide group relative min-w-[140px] overflow-hidden font-medium text-white/80 bg-white/5 border border-white/10 rounded-xl px-6 py-3 shadow-[0_2.8px_2.2px_rgba(0,0,0,.3),0_6.7px_5.3px_rgba(0,0,0,.35),0_12.5px_10px_rgba(0,0,0,.4)]">
+        <span class="label-default relative z-10 block text-sm">Hover-slide</span>
+        <span class="label-hover absolute inset-0 z-10 flex items-center justify-center text-sm">✓ Pronto</span>
+      </button>
+      <button disabled class="px-6 py-3 bg-white/5 text-white/30 rounded-xl font-medium cursor-not-allowed border border-white/5">Disabled</button>
+      <button class="w-11 h-11 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-white hover:text-black transition-colors">
+        <iconify-icon icon="solar:arrow-right-linear" width="18"></iconify-icon>
+      </button>
+    </div>
+
+    <!-- ----- INPUTS ----- -->
+    <h3 class="text-xs uppercase tracking-[0.2em] text-white/40 font-mono-aurora mb-6 animate-on-scroll">Inputs</h3>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-20 animate-on-scroll delay-100">
+      <div class="relative">
+        <iconify-icon icon="solar:magnifer-linear" width="18" class="absolute left-4 top-1/2 -translate-y-1/2 text-white/40"></iconify-icon>
+        <input type="text" placeholder="Buscar componentes…" class="w-full h-12 pl-11 pr-4 rounded-xl border border-white/10 bg-white/5 text-sm text-white placeholder-white/40 outline-none focus:ring-2 focus:ring-fuchsia-500/40 focus:border-fuchsia-500/40 transition backdrop-blur">
+      </div>
+      <div class="relative">
+        <input type="email" placeholder="voce@email.com" class="w-full h-12 px-4 rounded-xl border border-white/15 bg-white/10 text-sm text-white placeholder-white/40 outline-none focus:ring-2 focus:ring-cyan-400/40 focus:border-cyan-400/40 transition backdrop-blur">
+        <span class="absolute right-4 top-1/2 -translate-y-1/2 text-[10px] uppercase tracking-wider text-emerald-400">válido</span>
+      </div>
+      <div class="relative">
+        <input type="text" placeholder="Campo com erro" class="w-full h-12 px-4 rounded-xl border border-rose-500/50 bg-rose-500/5 text-sm text-white placeholder-white/30 outline-none focus:ring-2 focus:ring-rose-500/40 transition">
+        <p class="text-[11px] text-rose-400 mt-1.5 ml-1">Este campo é obrigatório.</p>
+      </div>
+    </div>
+
+    <!-- ----- CARDS ----- -->
+    <h3 class="text-xs uppercase tracking-[0.2em] text-white/40 font-mono-aurora mb-6 animate-on-scroll">Cards</h3>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
+      <!-- Card glass com glow on hover -->
+      <div class="group relative h-72 bg-neutral-900/40 border border-white/10 rounded-3xl p-7 overflow-hidden hover:bg-neutral-900/60 transition-all duration-500 hover:border-white/20 backdrop-blur-sm animate-on-scroll delay-100">
+        <div class="absolute inset-0 bg-gradient-to-b from-fuchsia-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+        <div class="relative z-10 w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-fuchsia-400 group-hover:scale-110 group-hover:bg-fuchsia-500/10 group-hover:border-fuchsia-500/20 transition-all duration-500">
+          <iconify-icon icon="solar:widget-bold-duotone" width="22"></iconify-icon>
+        </div>
+        <h4 class="relative z-10 text-2xl font-bricolage mt-16 mb-2 tracking-tight group-hover:text-fuchsia-50 transition-colors">Card padrão</h4>
+        <p class="relative z-10 text-sm text-white/40 leading-relaxed group-hover:text-white/60 transition-colors">Glow sutil no hover, borda que clareia, ícone que escala.</p>
+        <div class="absolute bottom-7 left-7 right-7 bg-white/5 h-[2px] rounded-full overflow-hidden">
+          <div class="absolute inset-0 bg-fuchsia-500 w-full -translate-x-full group-hover:translate-x-0 transition-transform duration-1000 ease-out"></div>
+        </div>
+      </div>
+
+      <!-- Card com imagem -->
+      <div class="relative overflow-hidden rounded-3xl border border-white/10 bg-neutral-900 group hover:border-white/20 transition-all duration-300 animate-on-scroll delay-200">
+        <div class="aspect-[4/3] relative overflow-hidden">
+          <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/ea262fd9-14f0-4917-be69-86fd3b302ccd_1600w.webp" class="w-full h-full object-cover opacity-70 group-hover:opacity-90 group-hover:scale-105 transition-all duration-700 grayscale group-hover:grayscale-0" alt="Card visual">
+          <div class="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/30 to-transparent"></div>
+          <span class="absolute top-3 left-3 px-3 py-1 bg-white/10 backdrop-blur border border-white/10 rounded-full text-[10px] uppercase tracking-widest font-mono-aurora text-white/80">Featured</span>
+        </div>
+        <div class="absolute bottom-0 left-0 w-full p-6">
+          <h4 class="text-2xl font-bricolage text-white mb-1 tracking-tight">Card com mídia</h4>
+          <p class="text-sm text-white/60">Overlay gradiente + grayscale → cor no hover.</p>
+        </div>
+      </div>
+
+      <!-- Pricing-style card -->
+      <div class="relative block p-[1px] rounded-3xl bg-gradient-to-br from-white/10 to-white/0 hover:from-white/20 hover:to-white/5 transition-all duration-500 animate-on-scroll delay-300">
+        <div class="relative h-full bg-neutral-900/80 backdrop-blur-xl rounded-[23px] p-7 flex flex-col border border-white/5 overflow-hidden">
+          <div class="absolute -right-16 -top-16 w-48 h-48 bg-cyan-500/10 rounded-full blur-[80px]"></div>
+          <span class="text-xs font-mono-aurora uppercase tracking-widest text-cyan-400 mb-3">Pro</span>
+          <div class="flex items-baseline gap-1 mb-4">
+            <span class="text-4xl font-bricolage text-white">R$49</span>
+            <span class="text-sm text-white/40">/mês</span>
+          </div>
+          <ul class="space-y-2 text-sm text-white/60 mb-6">
+            <li class="flex items-center gap-2"><iconify-icon icon="solar:check-circle-bold" class="text-emerald-400" width="16"></iconify-icon> Tokens ilimitados</li>
+            <li class="flex items-center gap-2"><iconify-icon icon="solar:check-circle-bold" class="text-emerald-400" width="16"></iconify-icon> Suporte prioritário</li>
+          </ul>
+          <button class="mt-auto w-full px-5 py-3 bg-white text-black rounded-xl font-medium hover:bg-neutral-200 transition-colors">Assinar agora</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ----- NAVBAR variant ----- -->
+    <h3 class="text-xs uppercase tracking-[0.2em] text-white/40 font-mono-aurora mb-6 animate-on-scroll">Navbar (variante sticky)</h3>
+    <div class="mb-20 animate-on-scroll delay-100">
+      <div class="flex items-center justify-between bg-neutral-900/70 border border-white/10 rounded-2xl px-6 py-4 backdrop-blur-xl">
+        <div class="flex items-center gap-3">
+          <div class="w-7 h-7 rounded-full bg-gradient-to-br from-fuchsia-500 via-indigo-500 to-cyan-400"></div>
+          <span class="font-bricolage text-sm font-medium">Produto</span>
+        </div>
+        <div class="hidden md:flex items-center gap-6 text-sm text-white/60">
+          <a class="hover:text-white transition-colors" href="#">Features</a>
+          <a class="hover:text-white transition-colors" href="#">Templates</a>
+          <a class="hover:text-white transition-colors" href="#">Pricing</a>
+          <a class="hover:text-white transition-colors" href="#">Docs</a>
+        </div>
+        <button class="px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-sm hover:bg-white/10 transition-colors">Entrar</button>
+      </div>
+    </div>
+
+    <!-- ----- BADGES & TOOLTIPS ----- -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-10 mb-20">
+      <div class="animate-on-scroll">
+        <h3 class="text-xs uppercase tracking-[0.2em] text-white/40 font-mono-aurora mb-6">Badges</h3>
+        <div class="flex flex-wrap gap-3">
+          <span class="px-3 py-1 bg-emerald-500/20 border border-emerald-500/30 rounded-full text-[11px] uppercase tracking-widest font-mono-aurora text-emerald-400 flex items-center gap-2">
+            <span class="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse"></span> Ativo
+          </span>
+          <span class="px-3 py-1 bg-amber-500/20 border border-amber-500/30 rounded-full text-[11px] uppercase tracking-widest font-mono-aurora text-amber-400">Beta</span>
+          <span class="px-3 py-1 bg-rose-500/20 border border-rose-500/30 rounded-full text-[11px] uppercase tracking-widest font-mono-aurora text-rose-400">Crítico</span>
+          <span class="px-3 py-1 bg-white/10 border border-white/15 rounded-full text-[11px] uppercase tracking-widest font-mono-aurora text-white/70">Neutro</span>
+          <span class="px-3 py-1 rounded-full text-[11px] uppercase tracking-widest font-mono-aurora text-white" style="background-image:linear-gradient(144deg,#af40ff,#5b42f3 50%,#00ddeb)">Premium</span>
+        </div>
+      </div>
+
+      <div class="animate-on-scroll delay-100">
+        <h3 class="text-xs uppercase tracking-[0.2em] text-white/40 font-mono-aurora mb-6">Tooltip</h3>
+        <div class="flex items-center gap-3">
+          <div class="group/spot relative inline-block">
+            <button class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white hover:bg-white/10 transition-colors">
+              <iconify-icon icon="solar:info-circle-linear" width="20"></iconify-icon>
+            </button>
+            <div class="absolute left-1/2 -translate-x-1/2 bottom-full mb-3 bg-black/90 backdrop-blur-md px-4 py-2 rounded-xl border border-white/10 w-48 opacity-0 group-hover/spot:opacity-100 transition-all duration-300 translate-y-1 group-hover/spot:translate-y-0 pointer-events-none text-center">
+              <span class="text-xs text-white/80">Tooltip com seta — aparece suavemente no hover.</span>
+              <div class="absolute left-1/2 -translate-x-1/2 top-full w-2 h-2 bg-black/90 rotate-45 border-r border-b border-white/10"></div>
+            </div>
+          </div>
+          <span class="text-sm text-white/40">↑ passe o mouse no ícone</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ----- MODAL ----- -->
+    <h3 class="text-xs uppercase tracking-[0.2em] text-white/40 font-mono-aurora mb-6 animate-on-scroll">Modal</h3>
+    <div class="animate-on-scroll delay-100 relative rounded-3xl border border-white/10 bg-neutral-900/60 p-6 md:p-10 overflow-hidden">
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(217,70,239,0.08),transparent_60%)]"></div>
+      <div class="relative max-w-md mx-auto bg-neutral-950 border border-white/10 rounded-2xl p-7 shadow-2xl">
+        <button class="absolute top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 transition-colors">
+          <iconify-icon icon="solar:close-circle-linear" width="18"></iconify-icon>
+        </button>
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-fuchsia-500/20 to-cyan-400/20 border border-white/10 flex items-center justify-center text-fuchsia-300 mb-5">
+          <iconify-icon icon="solar:shield-check-bold-duotone" width="24"></iconify-icon>
+        </div>
+        <h4 class="text-xl font-bricolage text-white mb-2">Confirmar ação</h4>
+        <p class="text-sm text-white/50 mb-6 leading-relaxed">Esta mudança afeta todos os tokens vinculados a este componente. Deseja continuar?</p>
+        <div class="flex gap-3">
+          <button class="flex-1 px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-sm hover:bg-white/10 transition-colors">Cancelar</button>
+          <button class="flex-1 btn-gradient rounded-xl p-[3px]"><span class="btn-gradient-inner rounded-[9px] block py-2.5 text-sm font-medium">Confirmar</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section divider -->
+<div class="w-full bg-neutral-950 py-10 flex items-center justify-center relative z-20 overflow-hidden">
+  <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-px bg-white/5"></div>
+  <div class="relative bg-neutral-950 px-6 py-2 border border-white/5 rounded-full flex items-center gap-4">
+    <div class="flex gap-1"><div class="w-0.5 h-3 bg-white/20"></div><div class="w-0.5 h-3 bg-white/20"></div></div>
+    <span class="text-[10px] font-mono-aurora uppercase tracking-[0.2em] text-white/30">Render</span>
+    <div class="flex gap-1"><div class="w-0.5 h-3 bg-white/20"></div><div class="w-0.5 h-3 bg-fuchsia-500"></div></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     5. ÍCONES
+     ============================================================ -->
+<section id="icones" class="py-24 bg-neutral-950 border-white/5 border-t relative overflow-hidden">
+  <div class="absolute top-0 right-0 w-[40vw] h-[40vw] bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none mix-blend-screen"></div>
+  <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+    <div class="max-w-3xl mb-12 animate-on-scroll">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="w-8 h-[1px] bg-cyan-400"></span>
+        <span class="text-cyan-400 text-xs font-mono-aurora uppercase tracking-widest">Seção 04</span>
+      </div>
+      <h2 class="text-5xl md:text-6xl font-bricolage font-medium tracking-tighter">Ícones</h2>
+      <p class="text-white/50 mt-4 text-lg font-light max-w-xl">Iconify (Solar — linear &amp; bold-duotone) para a UI, Lucide como alternativa leve para ícones inline em SVG.</p>
+    </div>
+    <div class="grid grid-cols-4 md:grid-cols-8 lg:grid-cols-12 gap-3 animate-on-scroll delay-100">
+      <div class="aspect-square rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10 hover:scale-105 transition-all"><iconify-icon icon="solar:rocket-2-bold-duotone" width="22"></iconify-icon></div>
+      <div class="aspect-square rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10 hover:scale-105 transition-all"><iconify-icon icon="solar:shield-star-bold-duotone" width="22"></iconify-icon></div>
+      <div class="aspect-square rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10 hover:scale-105 transition-all"><iconify-icon icon="solar:cpu-bolt-bold-duotone" width="22"></iconify-icon></div>
+      <div class="aspect-square rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10 hover:scale-105 transition-all"><iconify-icon icon="solar:atom-bold-duotone" width="22"></iconify-icon></div>
+      <div class="aspect-square rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10 hover:scale-105 transition-all"><iconify-icon icon="solar:planet-bold-duotone" width="22"></iconify-icon></div>
+      <div class="aspect-square rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10 hover:scale-105 transition-all"><iconify-icon icon="solar:layers-minimalistic-bold-duotone" width="22"></iconify-icon></div>
+      <div class="aspect-square rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10 hover:scale-105 transition-all"><iconify-icon icon="solar:magnifer-bold-duotone" width="22"></iconify-icon></div>
+      <div class="aspect-square rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10 hover:scale-105 transition-all"><iconify-icon icon="solar:bolt-circle-bold-duotone" width="22"></iconify-icon></div>
+      <div class="aspect-square rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10 hover:scale-105 transition-all"><iconify-icon icon="solar:box-minimalistic-bold-duotone" width="22"></iconify-icon></div>
+      <div class="aspect-square rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10 hover:scale-105 transition-all"><iconify-icon icon="solar:test-tube-bold-duotone" width="22"></iconify-icon></div>
+      <div class="aspect-square rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10 hover:scale-105 transition-all"><iconify-icon icon="solar:map-point-bold-duotone" width="22"></iconify-icon></div>
+      <div class="aspect-square rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10 hover:scale-105 transition-all"><iconify-icon icon="solar:user-heart-bold-duotone" width="22"></iconify-icon></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     6. ANIMAÇÕES — catálogo de movimento
+     ============================================================ -->
+<section id="animacoes" class="py-24 md:py-32 bg-neutral-900 relative overflow-hidden border-t border-white/5">
+  <div class="absolute inset-0 z-0 opacity-20" style="background-image: radial-gradient(rgba(255,255,255,0.2) 1px, transparent 1px); background-size: 40px 40px;"></div>
+  <div class="max-w-7xl mx-auto px-6 relative z-10">
+    <div class="text-center mb-20 animate-on-scroll">
+      <span class="text-fuchsia-400 font-mono-aurora text-xs uppercase tracking-widest">Seção 05</span>
+      <h2 class="text-5xl md:text-7xl font-bricolage text-white mt-4 font-semibold tracking-tight">Animações</h2>
+      <p class="text-white/50 mt-4 max-w-xl mx-auto font-light">Surgimento, ambiente e microinterações — o mesmo vocabulário de movimento em toda a página.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Card 1: entrance -->
+      <div class="group relative h-64 bg-neutral-950/60 border border-white/10 rounded-3xl p-7 overflow-hidden hover:border-white/20 transition-all duration-500 animate-on-scroll delay-100 flex flex-col">
+        <div class="relative z-10 w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-fuchsia-400 mb-auto">
+          <iconify-icon icon="solar:magic-stick-3-bold-duotone" width="22"></iconify-icon>
+        </div>
+        <h4 class="text-xl font-bricolage mb-1">Entrada cinematográfica</h4>
+        <p class="text-sm text-white/40 font-mono-aurora">cinematicEntrance · 3.5s</p>
+      </div>
+      <!-- Card 2: scroll reveal -->
+      <div class="group relative h-64 bg-neutral-950/60 border border-white/10 rounded-3xl p-7 overflow-hidden hover:border-white/20 transition-all duration-500 animate-on-scroll delay-200 flex flex-col">
+        <div class="relative z-10 w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-indigo-400 mb-auto">
+          <iconify-icon icon="solar:eye-scan-bold-duotone" width="22"></iconify-icon>
+        </div>
+        <h4 class="text-xl font-bricolage mb-1">Revelar no scroll</h4>
+        <p class="text-sm text-white/40 font-mono-aurora">animationIn · IntersectionObserver</p>
+      </div>
+      <!-- Card 3: shimmer -->
+      <div class="group relative h-64 bg-neutral-950/60 border border-white/10 rounded-3xl overflow-hidden hover:border-white/20 transition-all duration-500 animate-on-scroll delay-300 flex flex-col p-7">
+        <div class="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent z-0 pointer-events-none animate-shimmer-effect"></div>
+        <div class="relative z-10 w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-cyan-400 mb-auto">
+          <iconify-icon icon="solar:sun-2-bold-duotone" width="22"></iconify-icon>
+        </div>
+        <h4 class="relative z-10 text-xl font-bricolage mb-1">Shimmer / glow</h4>
+        <p class="relative z-10 text-sm text-white/40 font-mono-aurora">shimmerMove · 3s loop</p>
+      </div>
+    </div>
+
+    <!-- Marquee ticker -->
+    <div class="mt-10 relative overflow-hidden rounded-2xl border border-white/10 bg-neutral-950/60 py-5 animate-on-scroll delay-400">
+      <div class="flex whitespace-nowrap animate-ticker">
+        <span class="px-8 text-sm font-mono-aurora text-white/40 uppercase tracking-widest">slideUpFade · fadeInUp · fadeSlideIn · shimmerMove · cinematicEntrance · ticker · scaleIn · slideInLeft · slideInRight ·&nbsp;</span>
+        <span class="px-8 text-sm font-mono-aurora text-white/40 uppercase tracking-widest">slideUpFade · fadeInUp · fadeSlideIn · shimmerMove · cinematicEntrance · ticker · scaleIn · slideInLeft · slideInRight ·&nbsp;</span>
+      </div>
+    </div>
+
+    <!-- Equalizer bars (micro animação de dados) -->
+    <div class="mt-10 bg-neutral-950/60 border border-white/10 rounded-2xl p-6 animate-on-scroll delay-500">
+      <div class="flex items-center justify-between text-xs text-white/30 mb-3 font-mono-aurora uppercase tracking-wider">
+        <span>Equalizer / loading state</span><span>barEqualizer</span>
+      </div>
+      <div class="w-full h-12 flex items-end gap-1 opacity-70">
+        <div class="w-1.5 bg-fuchsia-400 h-[40%] rounded-t-sm bar-anim" style="animation-duration:2.1s;animation-delay:-0.5s"></div>
+        <div class="w-1.5 bg-fuchsia-400 h-[60%] rounded-t-sm bar-anim" style="animation-duration:1.8s;animation-delay:-1.2s"></div>
+        <div class="w-1.5 bg-indigo-400 h-[80%] rounded-t-sm bar-anim" style="animation-duration:2.5s;animation-delay:-0.1s"></div>
+        <div class="w-1.5 bg-indigo-400 h-[65%] rounded-t-sm bar-anim" style="animation-duration:1.9s;animation-delay:-2.3s"></div>
+        <div class="w-1.5 bg-cyan-400 h-[50%] rounded-t-sm bar-anim" style="animation-duration:2.3s;animation-delay:-1.5s"></div>
+        <div class="w-1.5 bg-cyan-400 h-[90%] rounded-t-sm bar-anim" style="animation-duration:1.6s;animation-delay:-0.8s"></div>
+        <div class="w-1.5 bg-fuchsia-400 h-[60%] rounded-t-sm bar-anim" style="animation-duration:2.2s;animation-delay:-1.9s"></div>
+        <div class="w-1.5 bg-indigo-400 h-[75%] rounded-t-sm bar-anim" style="animation-duration:1.7s;animation-delay:-0.3s"></div>
+        <div class="w-1.5 bg-cyan-400 h-[55%] rounded-t-sm bar-anim" style="animation-duration:2.6s;animation-delay:-2.1s"></div>
+        <div class="w-1.5 bg-fuchsia-400 h-[70%] rounded-t-sm bar-anim" style="animation-duration:2.0s;animation-delay:-0.9s"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="bg-neutral-950 border-white/5 border-t pt-16 pb-10 px-6 md:px-12 relative overflow-hidden animate-on-scroll">
+  <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[60vw] h-[300px] bg-fuchsia-600/10 rounded-full blur-[120px] pointer-events-none mix-blend-screen"></div>
+  <div class="max-w-7xl mx-auto relative z-10">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+      <div>
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-7 h-7 rounded-full bg-gradient-to-br from-fuchsia-500 via-indigo-500 to-cyan-400"></div>
+          <span class="font-bricolage text-sm font-medium">AURORA</span>
+        </div>
+        <p class="text-sm text-white/40 max-w-xs">Um design system fundido a partir de três linguagens visuais distintas.</p>
+      </div>
+      <div>
+        <h5 class="text-xs uppercase tracking-wider font-mono-aurora mb-4 text-white/50">Sistema</h5>
+        <ul class="space-y-3 text-sm text-white/60">
+          <li><a href="#tipografia" class="hover:text-white transition-colors">Tipografia</a></li>
+          <li><a href="#cores" class="hover:text-white transition-colors">Cores</a></li>
+          <li><a href="#componentes" class="hover:text-white transition-colors">Componentes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 class="text-xs uppercase tracking-wider font-mono-aurora mb-4 text-white/50">Recursos</h5>
+        <ul class="space-y-3 text-sm text-white/60">
+          <li><a href="#icones" class="hover:text-white transition-colors">Ícones</a></li>
+          <li><a href="#animacoes" class="hover:text-white transition-colors">Animações</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 class="text-xs uppercase tracking-wider font-mono-aurora mb-4 text-white/50">Newsletter</h5>
+        <form class="flex gap-2">
+          <input type="email" placeholder="voce@email.com" class="flex-1 h-10 px-3 rounded-lg border border-white/10 bg-white/5 text-sm text-white placeholder-white/40 outline-none focus:ring-2 focus:ring-fuchsia-500/30">
+          <button class="w-10 h-10 rounded-lg bg-white text-black flex items-center justify-center hover:bg-neutral-200 transition-colors shrink-0">
+            <iconify-icon icon="solar:arrow-right-linear" width="16"></iconify-icon>
+          </button>
+        </form>
+      </div>
+    </div>
+    <div class="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/30">
+      <span>© 2026 Aurora Design System</span>
+      <div class="flex items-center gap-3">
+        <a href="#" class="w-9 h-9 rounded-lg bg-white/5 flex items-center justify-center hover:bg-white/10 hover:text-white transition-colors"><iconify-icon icon="solar:github-bold" width="16"></iconify-icon></a>
+        <a href="#" class="w-9 h-9 rounded-lg bg-white/5 flex items-center justify-center hover:bg-white/10 hover:text-white transition-colors"><iconify-icon icon="solar:link-circle-bold" width="16"></iconify-icon></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body></html>
