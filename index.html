@@ -6,6 +6,63 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Giovani — Desenvolvedor Full Stack</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        neutral: {
+                            950: '#0b0d09',
+                            900: '#333a2a',
+                            800: '#333a2a',
+                            50: '#e2e8dd',
+                        },
+                        black: '#0b0d09',
+                        white: '#e2e8dd',
+                        fuchsia: {
+                            50: '#f5fce6',
+                            100: '#ebfad0',
+                            200: '#dbf7a4',
+                            300: '#d2f53c',
+                            400: '#d2f53c',
+                            500: '#d2f53c',
+                            600: '#b6d72d',
+                            700: '#90aa1f',
+                            800: '#6c8018',
+                            900: '#485510',
+                            950: '#242a08',
+                        },
+                        indigo: {
+                            50: '#f1f4f0',
+                            100: '#e3eae0',
+                            200: '#c7d6c2',
+                            300: '#a7bda1',
+                            400: '#8ca782',
+                            500: '#728c69',
+                            600: '#5c7255',
+                            700: '#475841',
+                            800: '#323f2e',
+                            900: '#1d251b',
+                            950: '#0e120d',
+                        },
+                        cyan: {
+                            50: '#f1f4f0',
+                            100: '#e3eae0',
+                            200: '#c7d6c2',
+                            300: '#a7bda1',
+                            400: '#8ca782',
+                            500: '#728c69',
+                            600: '#5c7255',
+                            700: '#475841',
+                            800: '#323f2e',
+                            900: '#1d251b',
+                            950: '#0e120d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
     <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
     <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,34 +77,8 @@
     class="bg-neutral-950 text-neutral-50 w-full overflow-x-hidden selection:bg-white/20 selection:text-white relative">
     <div class="bg-grain"></div>
 
-    <!-- ============================================================
-     NAV — pill flutuante
-     ============================================================ -->
-    <div
-        class="fixed flex animate-slide-up [animation-delay:0.4s] z-50 opacity-0 pr-4 pl-4 top-6 right-0 left-0 justify-center">
-        <nav
-            class="flex transition-all duration-300 bg-neutral-900/60 w-full max-w-4xl border-white/10 border rounded-full pt-2 pr-3 pb-2 pl-2 shadow-2xl backdrop-blur-xl items-center justify-between">
-            <div class="flex items-center gap-3 pl-3">
-                <div
-                    class="w-8 h-8 rounded-full bg-gradient-to-br from-fuchsia-500 via-indigo-500 to-cyan-400 flex items-center justify-center text-white font-bricolage text-sm font-semibold">
-                    G
-                </div>
-                <span class="font-bricolage text-lg tracking-tight font-medium">Giovani</span>
-            </div>
-            <div class="hidden md:flex items-center gap-7 text-sm font-medium text-white/60">
-                <a href="#hero" class="text-white hover:text-white transition-colors">Início</a>
-                <a href="#sobre" class="hover:text-white transition-colors">Sobre</a>
-                <a href="#projetos" class="hover:text-white transition-colors">Projetos</a>
-                <a href="#contato" class="hover:text-white transition-colors">Contato</a>
-            </div>
-            <a href="#contato" class="hidden sm:inline-flex btn-gradient items-center rounded-full p-[3px] text-sm">
-                <span class="btn-gradient-inner rounded-full px-5 py-2.5 flex items-center gap-2">
-                    Fale comigo
-                    <iconify-icon icon="solar:arrow-right-linear" width="16"></iconify-icon>
-                </span>
-            </a>
-        </nav>
-    </div>
+    <!-- NAV universal -->
+    <nav-bar></nav-bar>
 
     <!-- ============================================================
      HERO
@@ -55,32 +86,17 @@
     <header id="hero"
         class="relative w-full overflow-hidden flex flex-col justify-end pb-12 md:pb-20 min-h-screen md:h-screen">
         <!-- Background cinematic + gradient mesh + grid -->
-        <div class="absolute inset-0 z-0 bg-black">
-            <div id="hero-grainient" class="w-full h-full animate-cinematic opacity-0"></div>
-            <div
-                class="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/30 to-transparent opacity-90">
-            </div>
-            <div
-                class="absolute inset-0 bg-gradient-to-br from-fuchsia-600/20 via-indigo-600/10 to-cyan-500/10 mix-blend-screen">
-            </div>
-            <div class="bg-black/10 mix-blend-overlay absolute inset-0"></div>
-            <!-- Glow orbs -->
-            <div
-                class="absolute top-0 left-1/4 w-[40vw] h-[40vw] bg-fuchsia-600/25 rounded-full blur-[120px] mix-blend-screen animate-pulse">
-            </div>
-            <div
-                class="absolute bottom-0 right-0 w-[35vw] h-[35vw] bg-cyan-500/20 rounded-full blur-[120px] mix-blend-screen">
-            </div>
-        </div>
+        <div class="absolute inset-0 z-0 bg-black"></div>
+        <div id="hero-grainient" class="absolute inset-0 z-[1]"></div>
 
         <!-- Falling light lines -->
         <div class="lines fixed top-0 left-0 right-0 h-full m-auto pointer-events-none z-[6]" style="width:90vw;">
             <div class="line line-anim line-1 absolute w-px h-full top-0 left-1/2"
-                style="margin-left:-22.5vw; background:rgba(255,255,255,0.12);"></div>
+                style="margin-left:-22.5vw; background:rgba(255,255,255,0.05);"></div>
             <div class="line line-anim line-2 absolute w-px h-full top-0 left-1/2"
-                style="background:rgba(255,255,255,0.1);"></div>
+                style="background:rgba(255,255,255,0.04);"></div>
             <div class="line line-anim line-3 absolute w-px h-full top-0 left-1/2"
-                style="margin-left:22.5vw; background:rgba(255,255,255,0.12);"></div>
+                style="margin-left:22.5vw; background:rgba(255,255,255,0.05);"></div>
         </div>
 
         <!-- Grid lines overlay -->
@@ -94,7 +110,7 @@
 
         <!-- Floating availability badge -->
         <div
-            class="absolute top-32 right-6 md:right-12 z-20 flex flex-col items-end gap-2 animate-slide-up [animation-delay:2.2s] opacity-0">
+            class="absolute top-32 right-6 md:right-12 z-20 hidden md:flex flex-col items-end gap-2 animate-slide-up [animation-delay:2.2s] opacity-0">
             <div
                 class="px-4 py-2 rounded-lg bg-black/40 backdrop-blur-md border border-white/10 flex items-center gap-3">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -104,7 +120,7 @@
         </div>
 
         <div
-            class="relative z-10 w-full max-w-[90rem] mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-12 gap-6 items-end">
+            class="relative z-10 w-full max-w-[90rem] mx-auto px-6 md:px-12 pt-28 md:pt-0 grid grid-cols-1 md:grid-cols-12 gap-6 items-end">
             <!-- Headline -->
             <div class="md:col-span-7 relative">
                 <div class="flex items-center gap-3 mb-6 animate-slide-up [animation-delay:1s] opacity-0">
@@ -177,8 +193,8 @@
             <a href="#contato"
                 class="btn-slide group relative min-w-[140px] overflow-hidden font-medium text-white/80 bg-white/5 border border-white/10 rounded-xl px-6 py-3.5 backdrop-blur shadow-[0_2.8px_2.2px_rgba(0,0,0,.3),0_6.7px_5.3px_rgba(0,0,0,.35),0_12.5px_10px_rgba(0,0,0,.4)] inline-flex items-center justify-center text-center">
                 <span class="label-default relative z-10 block text-sm">Entrar em contato</span>
-                <span class="label-hover absolute inset-0 z-10 flex items-center justify-center text-sm">✉ Vamos
-                    falar</span>
+                <span class="label-hover absolute inset-0 z-10 flex items-center justify-center text-sm">✉ Entrar em
+                    contato</span>
             </a>
             <div
                 class="ml-auto hidden lg:flex items-center gap-3 text-[10px] uppercase tracking-widest text-white/40 font-mono-aurora">
@@ -196,7 +212,107 @@
         </div>
     </header>
 
+    <!-- ============================================================
+     SEÇÃO DE PROJETOS
+     ============================================================ -->
+    <section id="projetos"
+        class="relative py-24 md:py-32 bg-neutral-950 text-white overflow-hidden border-t border-white/5">
+        <!-- Efeitos de iluminação de fundo / ambient flow -->
+        <div
+            class="absolute top-0 left-1/2 -translate-x-1/2 w-[80vw] h-[500px] bg-fuchsia-950/20 rounded-full blur-[120px] pointer-events-none opacity-40 mix-blend-screen animate-pulse">
+        </div>
+        <div
+            class="absolute bottom-0 right-0 w-[50vw] h-[400px] bg-indigo-950/10 rounded-full blur-[120px] pointer-events-none opacity-30 mix-blend-screen">
+        </div>
+
+        <div class="max-w-5xl mx-auto px-6 md:px-12 relative z-10">
+            <!-- Header da Seção -->
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+                <div class="max-w-2xl relative pl-4 md:pl-6">
+                    <div
+                        class="absolute left-0 top-1 bottom-1 w-[2px] bg-gradient-to-b from-fuchsia-500 to-transparent opacity-60">
+                    </div>
+                    <div class="flex items-center gap-2 mb-3 text-fuchsia-400">
+                        <iconify-icon icon="solar:folder-open-linear" width="16" class="animate-pulse"></iconify-icon>
+                        <span class="text-xs font-mono-aurora uppercase tracking-[0.2em] text-fuchsia-400/80">Trabalhos
+                            Realizados</span>
+                    </div>
+                    <h2
+                        class="text-4xl md:text-6xl font-bricolage font-medium tracking-tighter leading-none text-white">
+                        Projetos <span class="text-white/30 font-light font-serif italic">Relevantes.</span>
+                    </h2>
+                </div>
+            </div>
+
+            <!-- Projetos Grid -->
+            <main class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <!-- Card 1: WS Net -->
+                <article
+                    class="group rounded-2xl bg-white/5 ring-1 ring-white/5 overflow-hidden hover:bg-white/10 hover:ring-white/10 transition animate-on-scroll"
+                    style="animation: fanSlideIn 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s both;">
+                    <div class="relative">
+                        <div class="aspect-[16/9] overflow-hidden bg-black scroll-showcase">
+                            <img alt="Aura Build interface preview"
+                                class="scroll-showcase-img w-full object-cover object-top" src="assets/img/WsNet.png" />
+                        </div>
+                        <span
+                            class="absolute left-3 top-3 rounded-full bg-black/60 px-2.5 py-1 text-xs font-medium text-white/70 ring-1 ring-inset ring-white/10">
+                            Site
+                        </span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-[18px] font-semibold tracking-tight text-white font-bricolage">
+                            WS Net
+                        </h3>
+                        <div class="mt-2 flex flex-wrap gap-1.5">
+                            <span
+                                class="tag inline-flex items-center rounded-lg bg-white/5 px-2.5 py-1 text-xs font-medium text-white/50 ring-1 ring-inset ring-white/10">Next.js</span>
+                            <span
+                                class="tag inline-flex items-center rounded-lg bg-white/5 px-2.5 py-1 text-xs font-medium text-white/50 ring-1 ring-inset ring-white/10">React</span>
+                            <span
+                                class="tag inline-flex items-center rounded-lg bg-white/5 px-2.5 py-1 text-xs font-medium text-white/50 ring-1 ring-inset ring-white/10">Landing
+                                Page</span>
+                        </div>
+                        <div class="mt-4 flex items-center justify-between">
+                            <span class="text-sm font-medium text-white/50 italic font-serif">Finalizado</span>
+                            <a href="projeto-ws-net.html"
+                                class="inline-flex items-center gap-1.5 text-xs text-white/50 hover:text-white transition">
+                                Ver projeto
+                                <iconify-icon icon="solar:arrow-right-linear" width="14"></iconify-icon>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </main>
+
+            <!-- Botão Ver todos os projetos -->
+            <div class="mt-12 flex justify-center">
+                <a href="projetos.html" class="btn-gradient inline-flex items-center rounded-xl p-[3px]">
+                    <span
+                        class="btn-gradient-inner rounded-[9px] px-7 py-3.5 flex items-center gap-2 text-sm font-medium text-white">
+                        Ver todos os projetos
+                        <iconify-icon icon="solar:arrow-right-linear" width="18"></iconify-icon>
+                    </span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Divisor Estilizado pós-projetos -->
+    <div class="w-full bg-neutral-950 py-12 flex items-center justify-center relative z-20 overflow-hidden">
+        <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-px bg-white/10"></div>
+        <div
+            class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-px bg-gradient-to-r from-transparent via-fuchsia-500/40 to-transparent w-3/4 mx-auto">
+        </div>
+        <div
+            class="relative bg-neutral-950 p-3 border border-white/10 rounded-full flex items-center justify-center shadow-2xl">
+            <div class="w-2.5 h-2.5 bg-fuchsia-500 rounded-full shadow-[0_0_15px_rgba(210,245,60,0.6)] animate-pulse">
+            </div>
+        </div>
+    </div>
+
     <script type="module" src="js/main.js"></script>
+    <script type="module" src="js/nav.js"></script>
 </body>
 
 </html>

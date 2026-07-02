@@ -46,7 +46,7 @@ body {
 .grid-line {
     width: 1px;
     height: 100%;
-    background-color: rgba(255, 255, 255, 0.2);
+    background-color: rgba(226, 232, 221, 0.2);
 }
 
 @keyframes cinematicEntrance {
@@ -120,7 +120,7 @@ body {
     width: 100%;
     top: -50%;
     left: 0;
-    background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, #fff 75%, #fff 100%);
+    background: linear-gradient(to bottom, rgba(210, 245, 60, 0) 0%, rgba(210, 245, 60, 0.35) 75%, rgba(210, 245, 60, 0.35) 100%);
     animation: drop 7s 0s infinite;
     animation-fill-mode: forwards;
     animation-timing-function: cubic-bezier(0.4, 0.26, 0, 0.97);
@@ -139,15 +139,15 @@ body {
 }
 
 .glass-panel {
-    background: rgba(10, 10, 12, 0.6);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(11, 13, 9, 0.6);
+    border: 1px solid rgba(226, 232, 221, 0.1);
     backdrop-filter: blur(20px) saturate(1.25);
     -webkit-backdrop-filter: blur(20px) saturate(1.25);
 }
 
 .btn-gradient {
-    background-image: linear-gradient(144deg, #af40ff, #5b42f3 50%, #00ddeb);
-    box-shadow: 0 15px 30px -5px rgba(151, 65, 252, 0.25);
+    background-image: linear-gradient(144deg, #d2f53c, #728c69 50%, #333a2a);
+    box-shadow: 0 15px 30px -5px rgba(210, 245, 60, 0.25);
     transition: transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .3s ease;
 }
 
@@ -156,7 +156,7 @@ body {
 }
 
 .btn-gradient .btn-gradient-inner {
-    background-color: rgb(5, 6, 45);
+    background-color: #0b0d09;
     transition: background-color .25s ease;
 }
 
@@ -196,6 +196,56 @@ body {
 }
 
 ::selection {
-    background: rgba(255, 255, 255, 0.2);
-    color: #fff;
+    background: rgba(210, 245, 60, 0.2);
+    color: #e2e8dd;
 }
+
+/* ============================================================
+   Animações da Seção de Projetos Premium
+   ============================================================ */
+
+/* Entrada dos cards de projeto */
+@keyframes fanSlideIn {
+    0% {
+        opacity: 0;
+        transform: translateY(40px) rotate(2deg) scale(0.96);
+        filter: blur(4px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) rotate(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+.animate-on-scroll {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.animate-on-scroll.animate {
+    animation-play-state: running !important;
+    opacity: 1;
+}
+
+/* Auto-scroll showcase no hover */
+.scroll-showcase {
+    position: relative;
+    overflow: hidden;
+}
+
+.scroll-showcase-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transform: translateY(0%);
+    transition: transform 0s ease;
+    will-change: transform;
+}
+
+.scroll-showcase:hover .scroll-showcase-img {
+    transform: translateY(var(--scroll-travel, -70%));
+    transition: transform 7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+

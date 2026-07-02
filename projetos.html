@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projetos — Giovani</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        neutral: {
+                            950: '#0b0d09',
+                            900: '#333a2a',
+                            800: '#333a2a',
+                            50: '#e2e8dd',
+                        },
+                        black: '#0b0d09',
+                        white: '#e2e8dd',
+                        fuchsia: {
+                            50: '#f5fce6',
+                            100: '#ebfad0',
+                            200: '#dbf7a4',
+                            300: '#d2f53c',
+                            400: '#d2f53c',
+                            500: '#d2f53c',
+                            600: '#b6d72d',
+                            700: '#90aa1f',
+                            800: '#6c8018',
+                            900: '#485510',
+                            950: '#242a08',
+                        },
+                        indigo: {
+                            50: '#f1f4f0',
+                            100: '#e3eae0',
+                            200: '#c7d6c2',
+                            300: '#a7bda1',
+                            400: '#8ca782',
+                            500: '#728c69',
+                            600: '#5c7255',
+                            700: '#475841',
+                            800: '#323f2e',
+                            900: '#1d251b',
+                            950: '#0e120d',
+                        },
+                        cyan: {
+                            50: '#f1f4f0',
+                            100: '#e3eae0',
+                            200: '#c7d6c2',
+                            300: '#a7bda1',
+                            400: '#8ca782',
+                            500: '#728c69',
+                            600: '#5c7255',
+                            700: '#475841',
+                            800: '#323f2e',
+                            900: '#1d251b',
+                            950: '#0e120d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Bricolage+Grotesque:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Geist+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* ---- Chip filter ---- */
+        .chip {
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all .2s ease;
+        }
+
+        .chip.active {
+            background: rgba(210, 245, 60, 0.12);
+            color: #d2f53c;
+            border-color: rgba(210, 245, 60, 0.35);
+            ring-color: rgba(210, 245, 60, 0.35);
+        }
+
+        .chip:not(.active):hover {
+            background: rgba(226, 232, 221, 0.08);
+            color: #e2e8dd;
+        }
+
+        /* ---- Animate on scroll ---- */
+        @keyframes fadeSlideIn {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+                filter: blur(8px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0px);
+            }
+        }
+
+        @keyframes fanSlideIn {
+            0% {
+                opacity: 0;
+                transform: translateY(40px) rotate(2deg) scale(0.96);
+                filter: blur(4px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0) rotate(0) scale(1);
+                filter: blur(0);
+            }
+        }
+
+        /* ---- scroll-showcase ---- */
+        .scroll-showcase {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scroll-showcase-img {
+            display: block;
+            width: 100%;
+            height: auto;
+            transform: translateY(0%);
+            transition: transform 0s ease;
+            will-change: transform;
+        }
+
+        .scroll-showcase:hover .scroll-showcase-img {
+            transform: translateY(var(--scroll-travel, -70%));
+            transition: transform 7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* ---- Card hidden state for filtering ---- */
+        .project-card {
+            transition: opacity .3s ease, transform .3s ease;
+        }
+
+        .project-card.hidden-card {
+            display: none;
+        }
+
+        /* ---- Empty state ---- */
+        #empty-state {
+            display: none;
+        }
+
+        #empty-state.visible {
+            display: flex;
+        }
+
+        /* ---- Search input clear button ---- */
+        #search-clear {
+            display: none;
+        }
+
+        #search-clear.visible {
+            display: flex;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-neutral-950 text-neutral-50 w-full overflow-x-hidden selection:bg-white/20 selection:text-white relative">
+    <div class="bg-grain"></div>
+
+    <!-- NAV universal -->
+    <nav-bar></nav-bar>
+
+    <!-- ============================================================
+         HERO — cabeçalho da página de projetos
+         ============================================================ -->
+    <header class="relative w-full overflow-hidden pt-36 pb-20 md:pt-44 md:pb-28 bg-neutral-950">
+        <!-- Ambient glows -->
+        <div
+            class="absolute top-0 left-1/4 w-[50vw] h-[50vw] max-w-[700px] max-h-[700px] bg-fuchsia-950/25 rounded-full blur-[120px] pointer-events-none opacity-50 mix-blend-screen animate-pulse">
+        </div>
+        <div
+            class="absolute bottom-0 right-0 w-[35vw] h-[35vw] max-w-[500px] max-h-[500px] bg-indigo-950/15 rounded-full blur-[120px] pointer-events-none opacity-30 mix-blend-screen">
+        </div>
+
+        <!-- Falling light lines -->
+        <div class="lines fixed top-0 left-0 right-0 h-full m-auto pointer-events-none z-[6]" style="width:90vw;">
+            <div class="line line-anim line-1 absolute w-px h-full top-0 left-1/2"
+                style="margin-left:-22.5vw; background:rgba(255,255,255,0.05);"></div>
+            <div class="line line-anim line-2 absolute w-px h-full top-0 left-1/2"
+                style="background:rgba(255,255,255,0.04);"></div>
+            <div class="line line-anim line-3 absolute w-px h-full top-0 left-1/2"
+                style="margin-left:22.5vw; background:rgba(255,255,255,0.05);"></div>
+        </div>
+
+        <!-- Grid lines overlay -->
+        <div class="grid-lines">
+            <div class="grid-line"></div>
+            <div class="grid-line"></div>
+            <div class="grid-line"></div>
+            <div class="grid-line"></div>
+            <div class="grid-line"></div>
+        </div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-6 md:px-12">
+            <!-- Breadcrumb -->
+            <div class="flex items-center gap-2 mb-8 animate-slide-up [animation-delay:0.4s] opacity-0">
+                <a href="index.html"
+                    class="text-xs font-mono-aurora uppercase tracking-widest text-white/40 hover:text-white/70 transition-colors">Início</a>
+                <iconify-icon icon="solar:alt-arrow-right-linear" width="12" class="text-white/20"></iconify-icon>
+                <span class="text-xs font-mono-aurora uppercase tracking-widest text-fuchsia-400/80">Projetos</span>
+            </div>
+
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-8">
+                <div class="relative pl-4 md:pl-6">
+                    <div
+                        class="absolute left-0 top-1 bottom-1 w-[2px] bg-gradient-to-b from-fuchsia-500 to-transparent opacity-60">
+                    </div>
+                    <div class="flex items-center gap-2 mb-3 animate-slide-up [animation-delay:0.6s] opacity-0">
+                        <iconify-icon icon="solar:folder-open-bold-duotone" width="16"
+                            class="text-fuchsia-400 animate-pulse"></iconify-icon>
+                        <span class="text-xs font-mono-aurora uppercase tracking-[0.2em] text-fuchsia-400/80">Trabalhos
+                            Realizados</span>
+                    </div>
+                    <h1
+                        class="font-bricolage font-medium tracking-tighter leading-none text-white animate-slide-up [animation-delay:0.8s] opacity-0">
+                        <span class="block text-5xl md:text-7xl lg:text-8xl">Todos os</span>
+                        <span
+                            class="block text-5xl md:text-7xl lg:text-8xl text-white/25 font-light font-serif italic">Projetos.</span>
+                    </h1>
+                </div>
+
+                <!-- Stats glass card -->
+                <div
+                    class="glass-panel rounded-2xl p-5 md:p-6 flex items-center gap-8 animate-slide-up [animation-delay:1s] opacity-0 shrink-0">
+                    <div class="text-center">
+                        <span class="block text-3xl font-bricolage text-white" id="stat-total">—</span>
+                        <span
+                            class="block text-[10px] uppercase tracking-widest text-white/40 mt-1 font-mono-aurora">Projetos</span>
+                    </div>
+                    <div class="w-px h-10 bg-white/10"></div>
+                    <div class="text-center">
+                        <span class="block text-3xl font-bricolage text-white">5</span>
+                        <span
+                            class="block text-[10px] uppercase tracking-widest text-white/40 mt-1 font-mono-aurora">Categorias</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================================
+         ÁREA DE BUSCA + FILTROS (estrutura sharper-creative)
+         ============================================================ -->
+    <main class="relative z-10 max-w-5xl mx-auto px-6 md:px-12 pb-32">
+
+        <!-- Toolbar container (glass) -->
+        <div class="bg-neutral-900/60 border border-white/10 rounded-3xl p-5 md:p-6 mb-6 backdrop-blur-xl"
+            style="animation: fadeSlideIn 1s ease-out 0.4s both;">
+
+            <!-- Row 1: Search + Sort -->
+            <section class="mb-4">
+                <div class="bg-black/30 border border-white/5 rounded-2xl p-2.5 md:p-3">
+                    <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+
+                        <!-- Campo de busca -->
+                        <div class="relative flex-1">
+                            <iconify-icon icon="solar:magnifer-linear" width="18"
+                                class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-white/30"></iconify-icon>
+                            <input id="search-input" type="text" placeholder="Buscar projetos..."
+                                class="w-full h-11 pl-10 pr-10 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-white/30 outline-none focus:ring-2 focus:ring-fuchsia-500/30 focus:border-fuchsia-500/30 transition backdrop-blur" />
+                            <button id="search-clear"
+                                class="absolute right-3 top-1/2 -translate-y-1/2 items-center justify-center w-5 h-5 rounded-full bg-white/10 hover:bg-white/20 transition text-white/50 hover:text-white">
+                                <iconify-icon icon="solar:close-circle-linear" width="14"></iconify-icon>
+                            </button>
+                        </div>
+
+                        <!-- Sort dropdown -->
+                        <div class="relative">
+                            <button id="sort-btn"
+                                class="inline-flex items-center gap-2 rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-sm font-medium text-white/70 hover:text-white hover:bg-white/10 hover:border-white/20 transition">
+                                <iconify-icon icon="solar:sort-vertical-linear" width="16"></iconify-icon>
+                                <span id="sort-label">Recentes</span>
+                                <iconify-icon icon="solar:alt-arrow-down-linear" width="14"></iconify-icon>
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- Row 2: Filter Chips -->
+            <section id="filter-chips-section">
+                <div class="flex items-center gap-2">
+                    <!-- Prev arrow -->
+                    <button id="chips-prev"
+                        class="flex-shrink-0 inline-flex items-center justify-center w-8 h-8 rounded-lg bg-white/5 border border-white/10 text-white/40 hover:text-white hover:bg-white/10 transition">
+                        <iconify-icon icon="solar:alt-arrow-left-linear" width="14"></iconify-icon>
+                    </button>
+
+                    <!-- Chips scroll wrapper -->
+                    <div id="chips-wrapper" class="flex gap-2 overflow-x-auto px-1"
+                        style="scrollbar-width:none; -ms-overflow-style:none;">
+                        <button
+                            class="chip active inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-medium ring-1 ring-inset ring-white/15 bg-white/5 text-white"
+                            data-filter="todos">
+                            Todos
+                            <span class="chip-count text-[10px] font-mono-aurora text-white/40"
+                                data-filter-count="todos"></span>
+                        </button>
+                        <button
+                            class="chip inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-medium ring-1 ring-inset ring-white/10 bg-white/[0.03] text-white/50"
+                            data-filter="site">
+                            Site
+                            <span class="chip-count text-[10px] font-mono-aurora text-white/30"
+                                data-filter-count="site"></span>
+                        </button>
+                        <button
+                            class="chip inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-medium ring-1 ring-inset ring-white/10 bg-white/[0.03] text-white/50"
+                            data-filter="dashboard">
+                            Dashboard
+                            <span class="chip-count text-[10px] font-mono-aurora text-white/30"
+                                data-filter-count="dashboard"></span>
+                        </button>
+                        <button
+                            class="chip inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-medium ring-1 ring-inset ring-white/10 bg-white/[0.03] text-white/50"
+                            data-filter="app">
+                            App
+                            <span class="chip-count text-[10px] font-mono-aurora text-white/30"
+                                data-filter-count="app"></span>
+                        </button>
+                        <button
+                            class="chip inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-medium ring-1 ring-inset ring-white/10 bg-white/[0.03] text-white/50"
+                            data-filter="saas">
+                            SaaS
+                            <span class="chip-count text-[10px] font-mono-aurora text-white/30"
+                                data-filter-count="saas"></span>
+                        </button>
+                        <button
+                            class="chip inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-medium ring-1 ring-inset ring-white/10 bg-white/[0.03] text-white/50"
+                            data-filter="ia">
+                            IA
+                            <span class="chip-count text-[10px] font-mono-aurora text-white/30"
+                                data-filter-count="ia"></span>
+                        </button>
+                    </div>
+
+                    <!-- Next arrow -->
+                    <button id="chips-next"
+                        class="flex-shrink-0 inline-flex items-center justify-center w-8 h-8 rounded-lg bg-white/5 border border-white/10 text-white/40 hover:text-white hover:bg-white/10 transition">
+                        <iconify-icon icon="solar:alt-arrow-right-linear" width="14"></iconify-icon>
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <!-- ============================================================
+             GRID DE PROJETOS
+             ============================================================ -->
+        <div id="projects-grid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
+            <!-- Card: WS Net -->
+            <article
+                class="project-card group rounded-2xl bg-white/5 ring-1 ring-white/5 overflow-hidden hover:bg-white/10 hover:ring-white/10 transition"
+                data-category="site" data-name="ws net" data-tags="next.js react landing page" data-date="2025-06-01"
+                style="animation: fanSlideIn 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s both;">
+                <div class="relative">
+                    <div class="aspect-[16/9] overflow-hidden bg-black scroll-showcase">
+                        <img alt="WS Net preview" class="scroll-showcase-img w-full object-cover object-top"
+                            src="assets/img/WsNet.png" />
+                    </div>
+                    <span
+                        class="absolute left-3 top-3 rounded-full bg-black/60 px-2.5 py-1 text-xs font-medium text-white/70 ring-1 ring-inset ring-white/10">Site</span>
+                    <span
+                        class="absolute right-3 top-3 flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/25 px-2.5 py-1 text-[10px] font-mono-aurora text-emerald-400">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Finalizado
+                    </span>
+                </div>
+                <div class="p-4">
+                    <h3 class="text-[18px] font-semibold tracking-tight text-white font-bricolage">WS Net</h3>
+                    <p class="text-xs text-white/40 mt-1 leading-relaxed">Landing page institucional para provedor de
+                        internet.</p>
+                    <div class="mt-3 flex flex-wrap gap-1.5">
+                        <span
+                            class="inline-flex items-center rounded-lg bg-white/5 px-2.5 py-1 text-xs font-medium text-white/50 ring-1 ring-inset ring-white/10">Next.js</span>
+                        <span
+                            class="inline-flex items-center rounded-lg bg-white/5 px-2.5 py-1 text-xs font-medium text-white/50 ring-1 ring-inset ring-white/10">React</span>
+                        <span
+                            class="inline-flex items-center rounded-lg bg-white/5 px-2.5 py-1 text-xs font-medium text-white/50 ring-1 ring-inset ring-white/10">Landing
+                            Page</span>
+                    </div>
+                    <div class="mt-4 flex items-center justify-between">
+                        <span class="text-xs text-white/30 font-mono-aurora">Jun 2025</span>
+                        <a href="projeto-ws-net.html"
+                            class="inline-flex items-center gap-1.5 text-xs text-white/50 hover:text-white transition group/link">
+                            Ver projeto
+                            <iconify-icon icon="solar:arrow-right-linear" width="14"
+                                class="group-hover/link:translate-x-0.5 transition-transform"></iconify-icon>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+
+        <!-- Empty state -->
+        <div id="empty-state" class="flex-col items-center justify-center py-24 text-center gap-4">
+            <div
+                class="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mx-auto mb-2">
+                <iconify-icon icon="solar:folder-error-bold-duotone" width="28" class="text-white/20"></iconify-icon>
+            </div>
+            <p class="text-white/40 text-sm font-mono-aurora uppercase tracking-widest">Nenhum projeto encontrado</p>
+            <p class="text-white/20 text-xs">Tente outro termo ou remova os filtros ativos.</p>
+            <button id="reset-filters"
+                class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-sm text-white/50 hover:text-white hover:bg-white/10 transition">
+                <iconify-icon icon="solar:restart-linear" width="16"></iconify-icon>
+                Limpar filtros
+            </button>
+        </div>
+
+        <!-- Resultado contagem -->
+        <div id="results-count"
+            class="mt-6 text-center text-xs text-white/20 font-mono-aurora uppercase tracking-widest"></div>
+
+    </main>
+
+    <!-- ============================================================
+         FOOTER CTA
+         ============================================================ -->
+    <div class="w-full bg-neutral-950 border-t border-white/5 py-16 px-6 text-center relative overflow-hidden">
+        <div
+            class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[60vw] h-[300px] bg-fuchsia-950/10 rounded-full blur-[120px] pointer-events-none mix-blend-screen">
+        </div>
+        <div class="relative z-10 max-w-xl mx-auto">
+            <p class="text-white/30 text-xs font-mono-aurora uppercase tracking-widest mb-4">Gostou do que viu?</p>
+            <h2 class="text-3xl md:text-4xl font-bricolage font-medium tracking-tight text-white mb-8">Vamos criar algo
+                juntos.</h2>
+            <a href="index.html#contato" class="btn-gradient inline-flex items-center rounded-xl p-[3px]">
+                <span
+                    class="btn-gradient-inner rounded-[9px] px-7 py-3.5 flex items-center gap-2 text-sm font-medium text-white">
+                    Entrar em contato
+                    <iconify-icon icon="solar:arrow-right-linear" width="18"></iconify-icon>
+                </span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Sort menu (fixed, fora de qualquer overflow) -->
+    <div id="sort-menu"
+        class="hidden fixed w-44 bg-neutral-950 border border-white/10 rounded-xl shadow-2xl overflow-hidden z-[9999]">
+        <button
+            class="sort-option w-full text-left px-4 py-2.5 text-sm text-white/70 hover:text-white hover:bg-white/5 transition"
+            data-sort="recentes">Recentes</button>
+        <button
+            class="sort-option w-full text-left px-4 py-2.5 text-sm text-white/70 hover:text-white hover:bg-white/5 transition"
+            data-sort="az">A → Z</button>
+        <button
+            class="sort-option w-full text-left px-4 py-2.5 text-sm text-white/70 hover:text-white hover:bg-white/5 transition"
+            data-sort="za">Z → A</button>
+    </div>
+
+    <script type="module" src="js/nav.js"></script>
+
+    <script>
+            (function () {
+                const cards = Array.from(document.querySelectorAll('.project-card'));
+                const grid = document.getElementById('projects-grid');
+                const emptyState = document.getElementById('empty-state');
+                const resultsCount = document.getElementById('results-count');
+                const searchInput = document.getElementById('search-input');
+                const searchClear = document.getElementById('search-clear');
+                const statTotal = document.getElementById('stat-total');
+                const sortBtn = document.getElementById('sort-btn');
+                const sortMenu = document.getElementById('sort-menu');
+                const sortLabel = document.getElementById('sort-label');
+                const chipsWrapper = document.getElementById('chips-wrapper');
+                const chipsPrev = document.getElementById('chips-prev');
+                const chipsNext = document.getElementById('chips-next');
+                const resetBtn = document.getElementById('reset-filters');
+
+                let activeFilter = 'todos';
+                let activeSearch = '';
+                let activeSort = 'recentes';
+
+                // Contar cards por categoria
+                const counts = { todos: cards.length };
+                cards.forEach(c => {
+                    const cat = c.dataset.category;
+                    counts[cat] = (counts[cat] || 0) + 1;
+                });
+
+                // Preencher contagens nos chips
+                document.querySelectorAll('[data-filter-count]').forEach(el => {
+                    const key = el.dataset.filterCount;
+                    el.textContent = counts[key] !== undefined ? counts[key] : '';
+                });
+
+                statTotal.textContent = cards.length;
+
+                // ---- Chips scroll arrows ----
+                chipsPrev.addEventListener('click', () => { chipsWrapper.scrollBy({ left: -120, behavior: 'smooth' }); });
+                chipsNext.addEventListener('click', () => { chipsWrapper.scrollBy({ left: 120, behavior: 'smooth' }); });
+
+                // ---- Chip filter ----
+                document.querySelectorAll('.chip').forEach(chip => {
+                    chip.addEventListener('click', () => {
+                        document.querySelectorAll('.chip').forEach(c => {
+                            c.classList.remove('active', 'text-white', 'ring-white/15', 'bg-white/5');
+                            c.classList.add('text-white/50', 'bg-white/[0.03]', 'ring-white/10');
+                            const count = c.querySelector('.chip-count');
+                            if (count) count.classList.replace('text-white/40', 'text-white/30');
+                        });
+                        chip.classList.add('active', 'text-white', 'ring-white/15', 'bg-white/5');
+                        chip.classList.remove('text-white/50', 'bg-white/[0.03]', 'ring-white/10');
+                        const count = chip.querySelector('.chip-count');
+                        if (count) count.classList.replace('text-white/30', 'text-white/40');
+
+                        activeFilter = chip.dataset.filter;
+                        updateFilterBadge();
+                        applyFilters();
+                    });
+                });
+
+                // ---- Search ----
+                searchInput.addEventListener('input', () => {
+                    activeSearch = searchInput.value.trim().toLowerCase();
+                    searchClear.classList.toggle('visible', activeSearch.length > 0);
+                    applyFilters();
+                });
+
+                searchClear.addEventListener('click', () => {
+                    searchInput.value = '';
+                    activeSearch = '';
+                    searchClear.classList.remove('visible');
+                    applyFilters();
+                });
+
+                // ---- Sort ----
+                sortBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const isHidden = sortMenu.classList.contains('hidden');
+                    if (isHidden) {
+                        const rect = sortBtn.getBoundingClientRect();
+                        sortMenu.style.top = (rect.bottom + 8) + 'px';
+                        sortMenu.style.right = (window.innerWidth - rect.right) + 'px';
+                    }
+                    sortMenu.classList.toggle('hidden');
+                });
+                document.addEventListener('click', () => sortMenu.classList.add('hidden'));
+
+                document.querySelectorAll('.sort-option').forEach(opt => {
+                    opt.addEventListener('click', () => {
+                        activeSort = opt.dataset.sort;
+                        sortLabel.textContent = opt.textContent.trim();
+                        sortMenu.classList.add('hidden');
+                        applyFilters();
+                    });
+                });
+
+                // ---- Reset ----
+                resetBtn.addEventListener('click', () => {
+                    activeFilter = 'todos';
+                    activeSearch = '';
+                    searchInput.value = '';
+                    searchClear.classList.remove('visible');
+                    document.querySelectorAll('.chip').forEach(c => {
+                        c.classList.remove('active', 'text-white', 'ring-white/15', 'bg-white/5');
+                        c.classList.add('text-white/50', 'bg-white/[0.03]', 'ring-white/10');
+                    });
+                    const todosChip = document.querySelector('[data-filter="todos"]');
+                    if (todosChip) {
+                        todosChip.classList.add('active', 'text-white', 'ring-white/15', 'bg-white/5');
+                        todosChip.classList.remove('text-white/50', 'bg-white/[0.03]', 'ring-white/10');
+                    }
+                    updateFilterBadge();
+                    applyFilters();
+                });
+
+                function updateFilterBadge() { }
+
+                function applyFilters() {
+                    const sorted = sortCards([...cards]);
+                    let visible = 0;
+
+                    // Reordenar no DOM
+                    sorted.forEach(card => grid.appendChild(card));
+
+                    sorted.forEach(card => {
+                        const matchCat = activeFilter === 'todos' || card.dataset.category === activeFilter;
+                        const name = card.dataset.name || '';
+                        const tags = card.dataset.tags || '';
+                        const matchSearch = !activeSearch || name.includes(activeSearch) || tags.includes(activeSearch);
+
+                        if (matchCat && matchSearch) {
+                            card.classList.remove('hidden-card');
+                            visible++;
+                        } else {
+                            card.classList.add('hidden-card');
+                        }
+                    });
+
+                    emptyState.classList.toggle('visible', visible === 0);
+                    resultsCount.textContent = visible > 0 ? `${visible} projeto${visible !== 1 ? 's' : ''} encontrado${visible !== 1 ? 's' : ''}` : '';
+                }
+
+                function sortCards(arr) {
+                    return arr.sort((a, b) => {
+                        if (activeSort === 'az') return a.dataset.name.localeCompare(b.dataset.name);
+                        if (activeSort === 'za') return b.dataset.name.localeCompare(a.dataset.name);
+                        return new Date(b.dataset.date) - new Date(a.dataset.date);
+                    });
+                }
+
+                // Scroll-showcase: calcular viagem com base no tamanho real da imagem
+                document.querySelectorAll('.scroll-showcase').forEach(showcase => {
+                    const img = showcase.querySelector('.scroll-showcase-img');
+                    if (!img) return;
+                    const setTravel = () => {
+                        const containerH = showcase.clientHeight;
+                        const imgH = img.naturalHeight * (showcase.clientWidth / img.naturalWidth);
+                        const travel = Math.max(0, imgH - containerH);
+                        showcase.style.setProperty('--scroll-travel', `-${travel}px`);
+                    };
+                    img.addEventListener('load', setTravel);
+                    if (img.complete) setTravel();
+                    window.addEventListener('resize', setTravel);
+                });
+
+                // Animate on scroll
+                if (!window.__inViewIO) {
+                    window.__inViewIO = new IntersectionObserver((entries) => {
+                        entries.forEach(e => {
+                            if (e.isIntersecting) {
+                                e.target.classList.add('animate');
+                                window.__inViewIO.unobserve(e.target);
+                            }
+                        });
+                    }, { threshold: 0.12 });
+                }
+                document.querySelectorAll('.animate-on-scroll').forEach(el => window.__inViewIO.observe(el));
+
+                // Init
+                applyFilters();
+            })();
+    </script>
+
+</body>
+
+</html>
