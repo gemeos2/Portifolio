@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vértice — Giovani</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        neutral: {
+                            950: '#0b0d09',
+                            900: '#333a2a',
+                            800: '#333a2a',
+                            50: '#e2e8dd',
+                        },
+                        black: '#0b0d09',
+                        white: '#e2e8dd',
+                        fuchsia: {
+                            50: '#f5fce6',
+                            100: '#ebfad0',
+                            200: '#dbf7a4',
+                            300: '#d2f53c',
+                            400: '#d2f53c',
+                            500: '#d2f53c',
+                            600: '#b6d72d',
+                            700: '#90aa1f',
+                            800: '#6c8018',
+                            900: '#485510',
+                            950: '#242a08',
+                        },
+                        indigo: {
+                            50: '#f1f4f0',
+                            100: '#e3eae0',
+                            200: '#c7d6c2',
+                            300: '#a7bda1',
+                            400: '#8ca782',
+                            500: '#728c69',
+                            600: '#5c7255',
+                            700: '#475841',
+                            800: '#323f2e',
+                            900: '#1d251b',
+                            950: '#0e120d',
+                        },
+                        cyan: {
+                            50: '#f1f4f0',
+                            100: '#e3eae0',
+                            200: '#c7d6c2',
+                            300: '#a7bda1',
+                            400: '#8ca782',
+                            500: '#728c69',
+                            600: '#5c7255',
+                            700: '#475841',
+                            800: '#323f2e',
+                            900: '#1d251b',
+                            950: '#0e120d',
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Bricolage+Grotesque:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Geist+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .hero-line {
+            width: 1px;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.08);
+            position: absolute;
+            top: 0;
+        }
+
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(226, 232, 221, 0.12) 40%, rgba(210, 245, 60, 0.15) 50%, rgba(226, 232, 221, 0.12) 60%, transparent);
+        }
+
+        .problem-card {
+            border-left: 2px solid rgba(210, 245, 60, 0.3);
+            transition: border-color 0.3s ease, background 0.3s ease;
+        }
+
+        .problem-card:hover {
+            border-color: rgba(210, 245, 60, 0.7);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .tag-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            font-size: 11px;
+            font-family: 'Geist Mono', monospace;
+            letter-spacing: 0.05em;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(226, 232, 221, 0.6);
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-up {
+            animation: fadeUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        .delay-1 {
+            animation-delay: 0.1s;
+        }
+
+        .delay-2 {
+            animation-delay: 0.25s;
+        }
+
+        .delay-3 {
+            animation-delay: 0.4s;
+        }
+
+        .delay-4 {
+            animation-delay: 0.55s;
+        }
+
+        .delay-5 {
+            animation-delay: 0.7s;
+        }
+
+        /* Scroll-triggered animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-32px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+
+        .reveal-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(32px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+
+        .reveal-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.95);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+
+        .reveal-scale.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .stagger-1 {
+            transition-delay: 0.05s;
+        }
+
+        .stagger-2 {
+            transition-delay: 0.15s;
+        }
+
+        .stagger-3 {
+            transition-delay: 0.25s;
+        }
+
+        .stagger-4 {
+            transition-delay: 0.35s;
+        }
+
+        .stagger-5 {
+            transition-delay: 0.45s;
+        }
+
+        @media (max-width: 767px) {
+            p {
+                font-size: 1rem !important;
+            }
+        }
+    </style>
+</head>
+
+<body
+    class="bg-neutral-950 text-neutral-50 w-full overflow-x-hidden selection:bg-white/20 selection:text-white relative">
+    <div class="bg-grain"></div>
+
+    <!-- NAV universal -->
+    <nav-bar></nav-bar>
+
+    <!-- HERO -->
+    <header class="relative w-full min-h-screen flex flex-col justify-center overflow-hidden">
+        <!-- Background -->
+        <div class="absolute inset-0 bg-black z-0"></div>
+        <div class="absolute inset-0 z-[1]"
+            style="background: radial-gradient(ellipse 80% 60% at 50% 80%, rgba(114,140,105,0.08) 0%, transparent 70%), radial-gradient(ellipse 40% 40% at 20% 20%, rgba(210,245,60,0.04) 0%, transparent 60%);">
+        </div>
+
+        <!-- Vertical lines -->
+        <div class="absolute inset-0 z-[2] pointer-events-none"
+            style="display:flex; justify-content:space-between; padding: 0 10%;">
+            <div class="hero-line opacity-60"></div>
+            <div class="hero-line opacity-40"></div>
+            <div class="hero-line opacity-60"></div>
+        </div>
+
+        <div
+            class="relative z-10 w-full max-w-6xl mx-auto px-6 md:px-12 pt-36 pb-24 grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center">
+            <!-- Coluna esquerda: texto -->
+            <div>
+                <!-- Breadcrumb -->
+                <div class="fade-up delay-1 flex items-center gap-3 mb-12">
+                    <a href="index.html"
+                        class="text-white/30 hover:text-white/60 transition-colors text-xs font-mono-aurora uppercase tracking-widest">Portfólio</a>
+                    <span class="text-white/20 text-xs">/</span>
+                    <span class="text-white/60 text-xs font-mono-aurora uppercase tracking-widest">Vértice</span>
+                </div>
+
+                <!-- Label -->
+                <div class="fade-up delay-1 flex items-center gap-3 mb-6">
+                    <span class="h-[1px] w-8 bg-fuchsia-500/60"></span>
+                    <span class="text-xs font-mono-aurora uppercase tracking-widest text-fuchsia-400/80">Site de
+                        Imobiliária</span>
+                </div>
+
+                <!-- Title -->
+                <h1 class="fade-up delay-2 font-bricolage font-semibold tracking-tight leading-[0.9] mb-8">
+                    <span class="block text-[15vw] md:text-[5.5rem] lg:text-[6.5rem] text-white">Vértice</span>
+
+                </h1>
+
+                <!-- Description -->
+                <p class="fade-up delay-3 text-white/60 font-light leading-relaxed mb-10" style="font-size: 1rem;">
+                    O objetivo principal deste projeto foi desenvolver do zero o site institucional de uma imobiliária,
+                    criando uma presença digital moderna e orientada à conversão. O foco foi pensar a experiência do
+                    usuário desde o primeiro clique: como facilitar a busca por imóveis, como transmitir confiança e
+                    como conectar o cliente ao corretor de forma natural e eficiente.
+                </p>
+
+                <!-- Meta row -->
+                <div class="fade-up delay-4 flex flex-wrap items-center gap-3 mb-10">
+                    <span class="tag-pill">HTML</span>
+                    <span class="tag-pill">Tailwind CSS</span>
+                    <span class="tag-pill">JS vanilla</span>
+                </div>
+
+                <!-- CTA -->
+                <div class="fade-up delay-5 flex items-center gap-4">
+                    <a href="https://gemeos2.github.io/Projeto-Imobiliaria/" target="_blank"
+                        class="btn-gradient inline-flex items-center rounded-xl p-[3px]">
+                        <span
+                            class="btn-gradient-inner rounded-[9px] px-7 py-3.5 flex items-center gap-2 text-sm font-medium text-white">
+                            Ver site
+                            <iconify-icon icon="solar:arrow-right-up-linear" width="18"></iconify-icon>
+                        </span>
+                    </a>
+                    <a href="#motivacao"
+                        class="btn-slide group relative overflow-hidden font-medium text-white/60 bg-white/5 border border-white/10 rounded-xl px-6 py-3.5 inline-flex items-center gap-2 text-sm">
+                        <span class="label-default relative z-10 block">Ver análise</span>
+                        <span class="label-hover absolute inset-0 z-10 flex items-center justify-center gap-2">
+                            <iconify-icon icon="solar:arrow-down-linear" width="16"></iconify-icon> Ver análise
+                        </span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Coluna direita: imagem -->
+            <div class="fade-up delay-3 relative">
+                <div class="rounded-2xl overflow-hidden ring-1 ring-white/10 shadow-2xl" style="max-height: 480px;">
+                    <img src="assets/img/imobiliariaDesktop.png" alt="Vértice — preview do site"
+                        class="w-full object-cover object-top opacity-90 scroll-showcase-img" style="height: 480px;" />
+                </div>
+                <!-- Glow sutil atrás da imagem -->
+                <div class="absolute -inset-4 -z-10 rounded-3xl bg-fuchsia-500/5 blur-2xl"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================================
+         SEÇÃO 1: MOTIVAÇÃO
+         ============================================================ -->
+    <section id="motivacao" class="relative py-24 md:py-36 bg-neutral-950">
+        <div class="section-divider w-full absolute top-0 left-0"></div>
+
+        <div class="max-w-4xl mx-auto px-6 md:px-12">
+            <!-- Label -->
+            <div class="reveal flex items-center gap-3 mb-6">
+                <div
+                    class="w-6 h-6 rounded-full bg-fuchsia-500/10 border border-fuchsia-500/30 flex items-center justify-center">
+                    <span class="text-fuchsia-400 text-xs font-mono-aurora">01</span>
+                </div>
+                <span class="text-xs font-mono-aurora uppercase tracking-[0.2em] text-white/40">Motivação</span>
+            </div>
+
+            <!-- Título -->
+            <h2
+                class="reveal stagger-1 font-bricolage font-medium text-4xl md:text-5xl tracking-tighter leading-tight text-white mb-10">
+                O que me levou a criar este site
+            </h2>
+
+            <!-- Texto -->
+            <div class="space-y-5 text-white/60 font-light leading-relaxed max-w-3xl">
+                <p class="reveal stagger-2">
+                    O mercado imobiliário de alto padrão vende mais do que imóveis — vende <b
+                        style="font-weight: 600;">confiança,
+                        exclusividade e um estilo de vida.</b> No entanto, boa parte dos sites de imobiliárias ainda
+                    trata cada propriedade como um item de catálogo genérico, sem transmitir essa percepção de valor.
+                </p>
+                <p class="reveal stagger-3">
+                    Escolhi criar a Vértice como estudo de caso justamente para explorar esse contraste: como seria um
+                    site que <b style="font-weight: 600;">estivesse à altura de imóveis de luxo</b> — com uma
+                    identidade visual sofisticada, hierarquia clara e uma experiência de busca que guiasse o visitante
+                    de
+                    forma natural do primeiro contato até o agendamento de uma visita.
+                </p>
+                <p class="reveal stagger-4">
+                    Mais do que um projeto visual, este trabalho foi um exercício prático de UX/UI: pensar como um
+                    comprador real navegaria em busca de imóveis por bairro, faixa de preço e características, e como
+                    cada seção — do hero à listagem de propriedades — pode <b style="font-weight: 600;">reforçar a
+                        percepção de exclusividade e gerar conversão.</b>
+                </p>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         SEÇÃO 2: DECISÕES DE DESIGN
+         ============================================================ -->
+    <section id="problemas" class="relative py-24 md:py-36 bg-neutral-950">
+        <div class="section-divider w-full absolute top-0 left-0"></div>
+
+        <div class="max-w-4xl mx-auto px-6 md:px-12">
+            <!-- Label -->
+            <div class="reveal flex items-center gap-3 mb-10">
+                <div
+                    class="w-6 h-6 rounded-full bg-fuchsia-500/10 border border-fuchsia-500/30 flex items-center justify-center">
+                    <span class="text-fuchsia-400 text-xs font-mono-aurora">02</span>
+                </div>
+                <span class="text-xs font-mono-aurora uppercase tracking-[0.2em] text-white/40">Decisões</span>
+            </div>
+
+            <h2
+                class="reveal stagger-1 font-bricolage font-medium text-4xl md:text-5xl tracking-tighter leading-tight text-white mb-3">
+                Decisões de design que tomei
+            </h2>
+            <p class="reveal stagger-2 text-white/40 font-light text-sm leading-relaxed mb-10">
+                Os pilares que guiaram a construção da Vértice.
+            </p>
+
+            <div class="flex flex-col gap-px mb-16">
+                <!-- Ponto 1 -->
+                <div class="reveal stagger-2 problem-card rounded-lg px-6 py-5 cursor-default">
+                    <div class="flex items-start gap-4">
+                        <div
+                            class="mt-0.5 flex-shrink-0 w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center">
+                            <iconify-icon icon="solar:crown-linear" width="16" class="text-white/40"></iconify-icon>
+                        </div>
+                        <div>
+                            <h3 class="font-bricolage font-semibold text-white text-base mb-1">Estética de alto padrão
+                            </h3>
+                            <p class="text-white/50 text-sm font-light leading-relaxed">
+                                Tipografia serifada elegante, paleta sóbria e muito espaço para respirar. Cada elemento
+                                foi pensado para transmitir a sofisticação e a confiança que um imóvel de luxo exige.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ponto 2 -->
+                <div class="reveal stagger-3 problem-card rounded-lg px-6 py-5 cursor-default mt-2">
+                    <div class="flex items-start gap-4">
+                        <div
+                            class="mt-0.5 flex-shrink-0 w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center">
+                            <iconify-icon icon="solar:magnifer-linear" width="16" class="text-white/40"></iconify-icon>
+                        </div>
+                        <div>
+                            <h3 class="font-bricolage font-semibold text-white text-base mb-1">Busca inteligente</h3>
+                            <p class="text-white/50 text-sm font-light leading-relaxed">
+                                Um sistema de busca com abas para comprar, alugar e anunciar, além de filtros por
+                                localização, quartos e suítes — colocando o visitante no controle desde o primeiro
+                                segundo na página.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ponto 3 -->
+                <div class="reveal stagger-4 problem-card rounded-lg px-6 py-5 cursor-default mt-2">
+                    <div class="flex items-start gap-4">
+                        <div
+                            class="mt-0.5 flex-shrink-0 w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center">
+                            <iconify-icon icon="solar:home-2-linear" width="16" class="text-white/40"></iconify-icon>
+                        </div>
+                        <div>
+                            <h3 class="font-bricolage font-semibold text-white text-base mb-1">Vitrine de imóveis e
+                                bairros</h3>
+                            <p class="text-white/50 text-sm font-light leading-relaxed">
+                                Cards de imóveis com fotos generosas, preço em destaque e informações essenciais, além
+                                de
+                                uma seção de bairros em destaque — ajudando o comprador a se enxergar naquele endereço
+                                antes mesmo da visita.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ponto 4 -->
+                <div class="reveal stagger-5 problem-card rounded-lg px-6 py-5 cursor-default mt-2">
+                    <div class="flex items-start gap-4">
+                        <div
+                            class="mt-0.5 flex-shrink-0 w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center">
+                            <iconify-icon icon="solar:bolt-linear" width="16" class="text-white/40"></iconify-icon>
+                        </div>
+                        <div>
+                            <h3 class="font-bricolage font-semibold text-white text-base mb-1">Dinamismo e confiança
+                            </h3>
+                            <p class="text-white/50 text-sm font-light leading-relaxed">
+                                Animações sutis ao rolar a página, apresentação da equipe, prova social e uma seção de
+                                perguntas frequentes que antecipa as dúvidas do comprador — reduzindo o atrito e
+                                reforçando a credibilidade da marca a cada seção.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         SEÇÃO 3: RESPONSIVIDADE
+         ============================================================ -->
+    <section id="responsividade" class="relative py-24 md:py-36 bg-neutral-950">
+        <div class="section-divider w-full absolute top-0 left-0"></div>
+
+        <div class="max-w-4xl mx-auto px-6 md:px-12">
+            <!-- Label -->
+            <div class="reveal flex items-center gap-3 mb-6">
+                <div
+                    class="w-6 h-6 rounded-full bg-fuchsia-500/10 border border-fuchsia-500/30 flex items-center justify-center">
+                    <span class="text-fuchsia-400 text-xs font-mono-aurora">03</span>
+                </div>
+                <span class="text-xs font-mono-aurora uppercase tracking-[0.2em] text-white/40">Responsividade</span>
+            </div>
+
+            <h2
+                class="reveal stagger-1 font-bricolage font-medium text-4xl md:text-5xl tracking-tighter leading-tight text-white mb-16">
+                Adaptado para qualquer tela
+            </h2>
+
+            <!-- Bloco 1: imagem desktop esquerda, texto direita -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center mb-24">
+                <div class="reveal-left stagger-2 relative group">
+                    <div class="rounded-2xl overflow-hidden ring-1 ring-white/10 shadow-2xl scroll-showcase"
+                        style="height: 340px;">
+                        <img src="assets/img/imobiliariaDesktop.png" alt="Vértice — versão desktop"
+                            class="scroll-showcase-img w-full object-cover object-top" />
+                    </div>
+                    <div class="absolute -inset-4 -z-10 rounded-3xl bg-fuchsia-500/5 blur-2xl"></div>
+                </div>
+                <div class="reveal-right stagger-3 space-y-5 text-white/60 font-light leading-relaxed">
+                    <h3 class="font-bricolage font-semibold text-white text-xl">Versão Desktop</h3>
+                    <p>
+                        No desktop, o layout aproveita as telas grandes para dar protagonismo aos imóveis — hero amplo,
+                        vitrine de propriedades em grade e seções que respiram. Cada bloco foi pensado para guiar o
+                        olhar
+                        do visitante de forma natural até o CTA de busca ou agendamento.
+                    </p>
+                    <p>
+                        A hierarquia visual fica evidente: título dominante em serifada, sistema de busca em destaque e
+                        cards de imóveis com contraste controlado, criando uma leitura sem esforço.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Bloco 2: imagem mobile direita, texto esquerda -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center">
+                <div class="reveal-left stagger-2 space-y-5 text-white/60 font-light leading-relaxed">
+                    <h3 class="font-bricolage font-semibold text-white text-xl">Versão Mobile</h3>
+                    <p>
+                        No mobile, o layout se reorganiza sem perder a elegância. A busca e os filtros se empilham de
+                        forma intuitiva, os cards de imóveis ocupam a largura da tela e os botões têm área de toque
+                        generosa — garantindo a mesma experiência premium em qualquer dispositivo.
+                    </p>
+                    <p>
+                        Como grande parte da busca por imóveis começa no smartphone, o mobile não foi uma adaptação —
+                        foi tratado como prioridade desde o início.
+                    </p>
+                </div>
+                <div class="reveal-right stagger-3 relative flex justify-center">
+                    <div class="relative group">
+                        <div class="rounded-2xl overflow-hidden ring-1 ring-white/10 shadow-2xl scroll-showcase"
+                            style="height: 480px; width: 240px;">
+                            <img src="assets/img/imobiliariaMobile.png" alt="Vértice — versão mobile"
+                                class="scroll-showcase-img scroll-showcase-img--slow w-full object-cover object-top" />
+                        </div>
+                        <div class="absolute -inset-4 -z-10 rounded-3xl bg-indigo-500/5 blur-2xl"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA FALE COMIGO -->
+    <section class="relative py-12 bg-neutral-950">
+        <div class="reveal max-w-4xl mx-auto px-6 md:px-12 flex justify-center">
+            <a href="index.html#contato" class="btn-gradient inline-flex items-center rounded-full p-[3px] text-sm">
+                <span
+                    class="btn-gradient-inner rounded-full px-7 py-3.5 flex items-center gap-2 font-medium text-white">
+                    Fale comigo
+                    <iconify-icon icon="solar:arrow-right-linear" width="16"></iconify-icon>
+                </span>
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER universal -->
+    <site-footer></site-footer>
+
+    <script type="module" src="js/nav.js"></script>
+    <script type="module" src="js/footer.js"></script>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+
+</html>
